@@ -360,6 +360,7 @@ public class TrajectoryAutonomousStep extends AbstractAutonomousStep {
 ```
 This class takes the trajectory states that we have and executes them causing the robot to drive.
 
+---
 **IMPORTANT:** By now you've probably noticed the `templateAuto.isDead()` and the `templateAuto.killAuto()` we have all over our code. These methods tell tell us if we should continue executing our code. If `templateAuto.isDead()` is `true` it means that we should stop executing our auto and exit. This allows our robot to stop the auto on demand. If we did not have this the autonomous could continue to execute after the robot was disabled or after the robot moves from autonomous to teleop. (the `isDead()` and the `killAuto()` methods are just reading and setting booleans)
 
 If you do not currently have a way to currently implement a similar system in your code you can always have a boolean in your Robot.java named autoIsDead and poll that instead of calling `templateAuto.isDead()`. And instead of `templateAuto.killAuto()` you can just set that field to true. At the beginning of `autonomousInit()` you will need to set this variable to true and you **must** set this variable to true in `disabledInit()` and `teleopInit()`
