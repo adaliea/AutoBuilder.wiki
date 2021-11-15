@@ -260,7 +260,7 @@ The Parser is what executes the script blocks and causes them to run code on the
 
 **ScriptAutonomousStep.java**
 
-```
+```java
 package frc.auton.guiauto.serialization;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -306,7 +306,7 @@ public class ScriptAutonomousStep extends AbstractAutonomousStep {
 This is the class that contains the script blocks that need to be executed. When this class is called it checks that the auto is still running and sends the command to the parser to be executed.
 
 **TrajectoryAutonomousStep.java**
-```
+```java
 package frc.auton.guiauto.serialization;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
