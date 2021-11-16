@@ -37,7 +37,7 @@ IDE itself: [InteliJ IDEA](https://www.jetbrains.com/idea/download/) IDEA (the �
 1. Right click your DesktopLauncher class
 
     ![](https://libgdx.com/assets/images/dev/idea/0.png)
-3. Select ‘Run DesktopLauncher.main()’. This should fail with missing assets, because we need to hook up the assets folder first.
+3. Select `Run DesktopLauncher.main()`. This should fail with missing assets, because we need to hook up the assets folder first.
 Open up Run Configurations
 4. Edit the Run Configuration that was just created by running the desktop project and set the working directory to point to your `core/assets` folder
 5. Run your application using the run button
