@@ -555,7 +555,7 @@ Inside the **robotPeriodic()** method we need to add the following
         }
     }
 ```
-Here, we're listening for changes to the auto uploaded to network tables. If we detect a change we start deserializing the json. We also update some other network table entries to allow for the notifications in the gui.
+Here, we're listening for changes to the auto uploaded to network tables. If we detect a change we start deserializing the json. We also update some other network table entries to allow for the notifications in the gui. There are better ways to check for network table updates. This is just the way we did and tested.
 
 ## Send the robot position for the live preview
 To support the live preview you also need to continually update the robot position and upload it. Make sure your units are meters
