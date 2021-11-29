@@ -16,7 +16,7 @@ Now that you've done that lets get started!
 1. Lets begin by creating a new package to keep everything in. I will be putting placing everything in `java/frc/robot/auton/guiauto/serialization` 
 2. Now we'll need to create a couple classes. I'll give you the for each Java file you need to create along with a short explanation on what it does.
 
-**Serializer.java**
+### Serializer.java
 ```java
 package frc.auton.guiauto.serialization;
 
@@ -61,7 +61,7 @@ public class Serializer {
 ```
 This class will just gives us some easy static methods that we can use to deserialize & serialize Json into Java Objects.
 
-**AbstarctAutonomousStep.java**
+### AbstarctAutonomousStep.java
 ```java
 package frc.auton.guiauto.serialization;
 
@@ -94,7 +94,7 @@ public abstract class AbstractAutonomousStep{
 ```
 This class is just a simple abstract class that represents a "step" in the autonomous.
 
-**Autonomous.java**
+### Autonomous.java
 ```java
 package frc.auton.guiauto.serialization;
 
@@ -129,7 +129,7 @@ public class Autonomous{
 ```
 This class just stores a list of all the autonomous steps to make it easier to serialize and deserialize. 
 
-**Parser.java**
+### Parser.java
 ```java
 package frc.auton.guiauto.serialization;
 
@@ -173,7 +173,7 @@ public class Parser {
 ```
 The Parser is what executes the script blocks and causes them to run code on the robot. You will need to customize the switch statement to call all the subsystems on your robot. The available methods should also match the methods that you have configured in GUI. (see [Set up the GUI](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI))
 
-**ScriptAutonomousStep.java**
+### ScriptAutonomousStep.java
 
 ```java
 package frc.auton.guiauto.serialization;
@@ -220,7 +220,7 @@ public class ScriptAutonomousStep extends AbstractAutonomousStep {
 ```
 This is the class that contains the script blocks that need to be executed. When this class is called it checks that the auto is still running and sends the command to the parser to be executed.
 
-**TrajectoryAutonomousStep.java**
+### TrajectoryAutonomousStep.java
 ```java
 package frc.auton.guiauto.serialization;
 
@@ -284,7 +284,7 @@ If you do not currently have a way to currently implement a similar system in yo
 1. The following classes will be one package back and will be in `java/frc/robot/auton/guiauto`.
 2. We'll start by creating an runnable abstract class that will take in the json Sting/File. When we call run on this class it should start executing the autonomous.
 
-**AbstractGuiAuto.java**
+### AbstractGuiAuto.java
 ```java
 package frc.auton.guiauto;
 
