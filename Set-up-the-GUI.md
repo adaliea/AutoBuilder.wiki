@@ -9,12 +9,12 @@ We're working on getting removing all hardcoded values so that there will be no 
 1. You will first need to launch the app and then close it. Since everything is saved when the app is closed this is when all the files will be created.
 2. Refer to the following table to find the location of the config file based on your OS
 
-| OS                                        | Config Folder Location            |
-|-------------------------------------------|-----------------------------------|
-| Windows                                   | %appdata%/AutoBuilder             |
-| Mac                                       | ~/Library/Preferences/AutoBuilder |
-| Linux                                     | XDG_CONFIG_HOME/AutoBuilder       |
-| Linux (if XDG_CONFIG_HOME is not present) | ~/.config/AutoBuilder             |
+| OS                                          | Config Folder Location              |
+|---------------------------------------------|-------------------------------------|
+| Windows                                     | `%appdata%/AutoBuilder`             |
+| Mac                                         | `~/Library/Preferences/AutoBuilder` |
+| Linux                                       | `XDG_CONFIG_HOME/AutoBuilder`       |
+| Linux (if `XDG_CONFIG_HOME` is not present) | `~/.config/AutoBuilder`             |
 
 ## `scriptMethods` Set up your script methods 
 This is the list of methods that your robot can execute. It should match all the cases in the switch statement in [Parser.java](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#parserjava). 
@@ -173,4 +173,20 @@ To do this:
 1. Add you class as a JsonSubType in `me.varun.autobuilder.wpi.math.trajectory.constraint.TrajectoryConstraint`
 2. Ensure that you class can get serialized and deserialized properly. You will need to add the proper annotations to your code so that data is read and saved properly. It is probably easier to look at one of the other subtypes in the above class and see how we added the annotations to the WPI classes.
 
-## To be completed
+# Other config options
+You probably don't need to change them, but here what they do anyways 
+
+## `selectedAuto` Selected Auto
+This determines which the gui should read/save to. 
+
+Default: `"selectedAuto" : "auto.json"`
+
+## `pointScaleFactor` Point Scale Factor
+This number is used to multiply the positions that are stored in meters to get their pixel position to be able to render them.
+
+Default `"pointScaleFactor" : 129.70079`
+
+## Origin X & Y
+This is how many pixels the background image is translated. The defualt it moving the image to the left 422 pixel and down 589 pixels. This is done so that (0,0) in the application space is equivalent to the (0,0) on the image.
+
+Default: `"originX" : -422.0, "originY" : -589.0`
