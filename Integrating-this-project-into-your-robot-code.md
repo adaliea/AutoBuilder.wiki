@@ -555,7 +555,7 @@ We **need** to start by instantiation our objects on `robotInit()`. It will take
         ...
         
         testAuto = new TestAuto();
-        testAuto2 = new TestAuto();
+        testAuto2 = new TestAuto2();
         //add other autos you have here too
 
     }
