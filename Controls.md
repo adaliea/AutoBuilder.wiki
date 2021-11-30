@@ -84,7 +84,7 @@ If you see a warning icon that means something is probably wrong. NOTE: The warn
 
 ![](https://media.discordapp.net/attachments/583684428438568961/915084858865369128/unknown.png)
 
-If you see the warning symbol on a path step it means that first point on that path is not the same as the last point on the previous path. See (Adding a script step) to learn how to fix this.
+If you see the warning symbol on a path step it means that first point on that path is not the same as the last point on the previous path. Click [here](https://github.com/FRC3476/AutoBuilder/wiki/Controls#connecting-paths) to learn how to fix this.
 
 If you see the warning symbol on a script step it means that your script it likely invalid. The method you are trying to call is probably not listed as a valid method that you can call or your arguments have been deemed invalid. If you are sure that there isn't an issue you can go ahead and ignore this warning. 
 
