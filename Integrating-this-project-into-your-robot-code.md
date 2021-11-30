@@ -282,7 +282,7 @@ If you do not currently have a way to currently implement a similar system in yo
 
 # Creating the actual Autonomous classes
 1. The following classes will be one package back and will be in `java/frc/robot/auton/guiauto`.
-2. We'll start by creating an runnable abstract class that will take in the json Sting/File. When we call run on this class it should start executing the autonomous.
+2. We'll start by creating an runnable abstract class that will take in the json String/File. When we call run on this class it should start executing the autonomous.
 
 ### AbstractGuiAuto.java
 ```java
