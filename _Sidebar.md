@@ -1,3 +1,5 @@
+[Home](https://github.com/FRC3476/AutoBuilder/wiki)
+
 [About](https://github.com/FRC3476/AutoBuilder/wiki/About)
 
 [Building this project](https://github.com/FRC3476/AutoBuilder/wiki/Building-this-project)
