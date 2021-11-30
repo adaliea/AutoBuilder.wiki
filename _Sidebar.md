@@ -1,0 +1,6 @@
+[About](https://github.com/FRC3476/AutoBuilder/wiki/About)
+[Building this project](https://github.com/FRC3476/AutoBuilder/wiki/Building-this-project)
+[How this project works](https://github.com/FRC3476/AutoBuilder/wiki/How-this-project-works)
+[Integrating this project into your robot code](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code)
+[Set up the GUI](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI)
+[Controls ](https://github.com/FRC3476/AutoBuilder/wiki/Controls)
