@@ -8,7 +8,7 @@ Now that you've done that lets get started!
 
     b. You have Differential Drivetrain (Note: Support for swerve is in our todo list)
 
-    c. You have a drive class and can make already made an autonomous using the WPI trajectory generator. (If you cannot do this there are many tutorials online that you can follow)
+    c. You have a drive class and can make an autonomous using the WPI trajectory generator. (If you cannot do this there are many tutorials online that you can follow)
 
     d. You are using Java (nothing is preventing you from using c++. All the example code will be in Java though)
 
