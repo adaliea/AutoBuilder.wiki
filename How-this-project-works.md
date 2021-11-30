@@ -13,7 +13,7 @@ It needs to be easy to create and test changes.
 Small changes should take seconds -- not minutes to complete. 
 
 # How we're storing & running everything
-All the data that this app uses is stored in json. (See [Setting up the GUI](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI) to find where your files are stored)
+All the data that this app uses is stored in json. (See [Set up the GUI](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI) to find where your files are stored)
 
 When uploading autos to the robot we simply serialize the json and upload to the robot as a String. The robot that deserializes the string and saves the auto to be run next. 
 
