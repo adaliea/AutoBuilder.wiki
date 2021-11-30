@@ -1,5 +1,5 @@
 # Before you start
-This app store _most_ of its configuration in json config files. This page will guide you through setting everything up so that you can use the app. Unfortunately, some stuff is still hardcoded and you will need to edit the source code to change this stuff. Fortunately, you can still use the app without editing those values.
+This app stores _most_ of its configuration in json config files. This page will guide you through setting everything up so that you can use the app. Unfortunately, some stuff is still hardcoded and you will need to edit the source code to change this stuff. Fortunately, you can still use the app without editing those values.
 We're working on getting removing all hardcoded values so that there will be no need to edit the source code. 
 
 **The app saves all its data when it is closed. It will overwrite all changes you have made while the app was open. CLOSE THE APP BEFORE YOU EDIT THE CONFIGS**
