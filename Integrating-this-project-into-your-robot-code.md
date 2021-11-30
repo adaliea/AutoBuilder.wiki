@@ -1,4 +1,4 @@
-**Before you start it is recommended that you read [How this project actually works](https://github.com/FRC3476/AutoBuilder/wiki/How-this-project-works)**
+**Before you start it is recommended that you read [How this project works](https://github.com/FRC3476/AutoBuilder/wiki/How-this-project-works)**
 
 Now that you've done that lets get started!
 
