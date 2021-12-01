@@ -395,7 +395,7 @@ public class NetworkAuto extends AbstractGuiAuto {
 ```
 
 ## Local autos
-This is an even simpler class that also extends `AbstractGuiAuto`, but supplies is the json file. You will probably create multiple of these classes. Each one should be a diffrent autonomous that your robot can drive.
+This is an even simpler class that also extends `AbstractGuiAuto`, but supplies the json file from the roboRIO's filesystem. You will probably create multiple of these classes. Each one should be a different autonomous that your robot can drive.
 ```java
 package frc.auton;
 
