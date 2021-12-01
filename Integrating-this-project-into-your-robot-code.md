@@ -14,7 +14,7 @@ Now that you've done that lets get started!
 
 # Creating the deserializer and autonomous executor
 1. Lets begin by creating a new package to keep everything in. I will be putting placing everything in `java/frc/robot/auton/guiauto/serialization` 
-2. Now we'll need to create a couple classes. I'll give you the for each Java file you need to create along with a short explanation on what it does.
+2. Now we'll need to create a couple classes. I'll give you the code for each Java file you need to create along with a short explanation on what it does.
 
 ### Serializer.java
 ```java
