@@ -30,6 +30,8 @@ To ensure that two paths have the same end and start points you can connect them
 To do this drag start of one path near the end of path that executes before it. 
 Drop the path down and click again. The two paths should now have the same end and start point.
 
+![](https://cdn.discordapp.com/attachments/583684428438568961/915452953228349500/20211009_212304_1_2.gif)
+
 # Using the right-hand panel (aka the Autonomous Timeline)
 The autonomous timeline represents how the auto will run. 
 On the robot each step (different colored section) will be executed from top to bottom.
