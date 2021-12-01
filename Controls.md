@@ -30,7 +30,7 @@ To ensure that two paths have the same end and start points you can connect them
 To do this drag start of one path near the end of path that executes before it. 
 Drop the path down and click again. The two paths should now have the same end and start point.
 
-![](https://cdn.discordapp.com/attachments/583684428438568961/915452953228349500/20211009_212304_1_2.gif)
+![](https://github.com/FRC3476/AutoBuilder/blob/main/wikiassets/connectingpaths.gif?raw=true)
 
 # Using the right-hand panel (aka the Autonomous Timeline)
 The autonomous timeline represents how the auto will run. 
@@ -60,7 +60,7 @@ The text boxes are ordered left to right `X`, `Y`, `Rotation (degrees)`
 ## Reordering Auto Steps
 To reorder items in the Auto Timeline simply drag the step, using the colored section, to the desired position.
 
-![](https://cdn.discordapp.com/attachments/583684428438568961/915081357703663616/unknown.png) 
+![](https://github.com/FRC3476/AutoBuilder/blob/main/wikiassets/draggingautosteps.gif?raw=true) 
 
 ## Adding a script step
 Sometimes the robot will need to execute other parts of the robot code during auto.
