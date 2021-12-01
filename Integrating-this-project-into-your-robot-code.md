@@ -372,7 +372,7 @@ public abstract class AbstractGuiAuto extends TemplateAuto {
 ```
 
 ## Loading NetworkAuto class
-This class is a super small class that simply extends `AbstractGuiAuto` and supplies is the json from networktables.
+This class is a super small class that simply extends `AbstractGuiAuto` and supplies the json from networktables.
 
 ```java
 package frc.auton.guiauto;
