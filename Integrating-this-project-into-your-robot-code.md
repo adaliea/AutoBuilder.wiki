@@ -540,7 +540,7 @@ You should also check and ensure that you have no code running in `autonomousPer
 ### Local Autos
 To run local autos we will use the local auto objects that we created earlier. To reiterate each local auto should have its own class that represents that auto.
 
-We **need** to start by instantiation our objects on `robotInit()`. It will take multiple seconds for the objects to be created and you do not want to instantiate them on `autonomousInit()`.
+We **need** to start by instantiating our objects on `robotInit()`. It will take multiple seconds for the objects to be created and you do not want to instantiate them on `autonomousInit()`.
 ```java
     TestAuto testAuto;
     TestAuto2 testAuto2;
