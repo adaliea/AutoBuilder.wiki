@@ -282,7 +282,7 @@ If you do not currently have a way to currently implement a similar system in yo
 
 # Creating the actual Autonomous classes
 1. The following classes will be one package back and will be in `java/frc/robot/auton/guiauto`.
-2. We'll start by creating an runnable abstract class that will take in the json String/File. When we call run on this class it should start executing the autonomous.
+2. We'll start by creating a runnable abstract class that will take in the json String/File. When we call run on this class it should start executing the autonomous.
 
 ### AbstractGuiAuto.java
 ```java
@@ -412,7 +412,7 @@ public class TestAuto extends AbstractGuiAuto {
 }
 ```
 
-You should save the json files you get from your gui into the deploy folder as shown below. 
+You should save the json files you get from your GUI into the deploy folder as shown below. 
 
 ![image](https://user-images.githubusercontent.com/59785640/141877469-488a337f-879e-48e7-a104-2ab7dfb154ee.png)
 
@@ -445,7 +445,7 @@ Inside your **Robot.java** you will need to add
   Thread autoThread;
   
 ```
-We're creating all the NetworkTable entries that the GUI needs to function along some of the objects we'll need later
+We're creating all the NetworkTable entries that the GUI needs to function along some of the objects we'll need later.
 
 ## Load the autos on when they are uploaded
 Inside the **robotPeriodic()** method we need to add the following
@@ -470,10 +470,10 @@ Inside the **robotPeriodic()** method we need to add the following
         }
     }
 ```
-Here, we're listening for changes to the auto uploaded to network tables. If we detect a change we start deserializing the json. We also update some other network table entries to allow for the notifications in the gui. There are better ways to check for network table updates. This is just the way we did and tested.
+Here, we're listening for changes to the auto uploaded to network tables. If we detect a change we start deserializing the json. We also update some other network table entries to allow for the notifications in the GUI. There are better ways to check for network table updates. This is just the way we did and tested.
 
 ## Send the robot position for the live preview
-To support the live preview you also need to continually update the robot position and upload it. Make sure your units are meters
+To support the live preview you also need to continually update the robot position and upload it. Make sure your units are meters.
 ```java
     @Override
     public void robotPeriodic() {    
@@ -487,7 +487,7 @@ To support the live preview you also need to continually update the robot positi
     }
 ```
 
-We also need to upload the enabled status of the robot to tell the gui when to clear the path
+We also need to upload the enabled status of the robot to tell the GUI when to clear the path.
 ```java
     @Override
     public void autonomousInit() {
@@ -561,7 +561,7 @@ We **need** to start by instantiating our objects on `robotInit()`. It will take
     }
 ```
 
-After we've instantiated the objects we can use them like any other auto
+After we've instantiated the objects we can use them like any other auto.
 ```java
     @Override
     //This is the same code from earlier
@@ -583,7 +583,7 @@ After we've instantiated the objects we can use them like any other auto
     }
 ```
 
-Don't forget to also add your autos to the smart dashboard
+Don't forget to also add your autos to the smart dashboard.
 ```java
     /**
      * This function is run when the robot is first started up and should be used for any
