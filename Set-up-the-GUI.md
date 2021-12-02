@@ -19,7 +19,7 @@ We're working on getting removing all hardcoded values so that there will be no 
 ## `scriptMethods` Set up your script methods 
 This is the list of methods that your robot can execute. It should match all the cases in the switch statement in [Parser.java](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#parserjava). 
 
-This list is used for error checking your scripts in the gui and giving you a simple warning if something is wrong. However, it will not prevent you from uploading your auto to the robot and executing it there. If you don't set this up you will simply see a warning that you script is invalid. It will not prevent you from using the app.
+This list is used for error checking your scripts in the GUI and giving you a simple warning if something is wrong. However, it will not prevent you from uploading your auto to the robot and executing it there. If you don't set this up you will simply see a warning that you script is invalid. It will not prevent you from using the app.
 
 Default: `"scriptMethods" : [ "print", "sleep" ]`
 
@@ -170,14 +170,14 @@ Below you will also find all the constraints you can add to this list. Simply co
 You will need to add your constraint class manually into the code. After you do that, you need to ensure that constraint will be serialized properly.
 
 To do this:
-1. Add you class as a JsonSubType in `me.varun.autobuilder.wpi.math.trajectory.constraint.TrajectoryConstraint`
+1. Add your class as a JsonSubType in `me.varun.autobuilder.wpi.math.trajectory.constraint.TrajectoryConstraint`
 2. Ensure that you class can get serialized and deserialized properly. You will need to add the proper annotations to your code so that data is read and saved properly. It is probably easier to look at one of the other subtypes in the above class and see how we added the annotations to the WPI classes.
 
 # Other config options
-You probably don't need to change them, but here what they do anyways 
+You probably don't need to change them, but here what they do anyways. 
 
 ## `selectedAuto` Selected Auto
-This determines which the gui should read/save to. 
+This determines which the GUI should read/save to. 
 
 Default: `"selectedAuto" : "auto.json"`
 
