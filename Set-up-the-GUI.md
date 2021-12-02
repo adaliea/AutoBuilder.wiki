@@ -94,7 +94,7 @@ Below you will also find all the constraints you can add to this list. Simply co
         "x" : 2.7755575615628914E-17,
         "y" : 0.35355339059327373
       },
-      "constraint" : add the json of another constraint
+      "constraint" : add the json of another constraint you want to only happen in this area
     }
 ```
 ### Max Velocity Constraint
@@ -141,7 +141,7 @@ Below you will also find all the constraints you can add to this list. Simply co
         "x" : 20.0,
         "y" : 20.0
       },
-      "constraint" : add the json of another constraint
+      "constraint" : add the json of another constraint you want to only happen in this area
     }
 ```
 ### Swerve Drive Kinematics Constraint
