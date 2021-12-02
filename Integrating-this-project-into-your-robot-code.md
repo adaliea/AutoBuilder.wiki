@@ -512,7 +512,7 @@ We also need to upload the enabled status of the robot to tell the gui when to c
 ### Network Autos
 In our **autonomousInit()** we will check if the `networkAuto` is null (have we uploaded an auto yet?) and if it is not null we will run it. 
 
-You should also check and ensure that you have no code running `autonomousPeriodic()`.
+You should also check and ensure that you have no code running in `autonomousPeriodic()`.
 ```java
     @Override
     public void autonomousInit() {
