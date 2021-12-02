@@ -372,7 +372,7 @@ public abstract class AbstractGuiAuto extends TemplateAuto {
 ```
 
 ## Loading NetworkAuto class
-This class is a super small class that simply extends `AbstractGuiAuto` and supplies the json from networktables.
+This class is a super small class that simply extends `AbstractGuiAuto` and supplies the json from NetworkTables.
 
 ```java
 package frc.auton.guiauto;
@@ -445,7 +445,7 @@ Inside your **Robot.java** you will need to add
   Thread autoThread;
   
 ```
-We're creating all the networktable entries that the gui needs to function along some of the objects we'll need later
+We're creating all the NetworkTable entries that the GUI needs to function along some of the objects we'll need later
 
 ## Load the autos on when they are uploaded
 Inside the **robotPeriodic()** method we need to add the following
