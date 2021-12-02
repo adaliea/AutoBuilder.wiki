@@ -3,7 +3,7 @@ If you're not sure on how to do something chances are the first thing that pops 
 The only place where this is not really true right now is with the textboxes. A complete rewrite of them is planned for the future.
 
 # Panning the camera 
-Simply click on any blank space and drag the mouse around
+Simply click on any blank space and drag the mouse around.
 
 # Zooming in and out
 Scrolling the mouse will zoom in and out. 
