@@ -1,6 +1,5 @@
 # The GUI is designed to be intuitive
-If you're not sure on how to do something chances are the first thing that pops in your mind will work.
-The only place where this is not really true right now is with the textboxes. A complete rewrite of them is planned for the future.
+If you're not sure on how to do something, chances are the first thing that pops in your mind will work.
 
 # Panning the camera 
 Simply click on any blank space and drag the mouse around.
@@ -65,24 +64,30 @@ To reorder items in the Auto Timeline simply drag the step, using the colored se
 ## Adding a script step
 Sometimes the robot will need to execute other parts of the robot code during auto.
 The script step allows you easily execute these commands from the GUI.
-It has a really basic syntax that can be used to execute robot code.
+It has a basic syntax that can be used to execute robot code.
 Each new line is a new command. Each command contains a method and arguments (optional) that are separated by spaces.
 Comments can be added by starting a line with a `#`
 There is no support for semicolons, brackets, or another control loop logic.
 An example of a script is shown below.
 ```
 sleep 500
-setShooterSpeed 5000
-shootBalls 5
-openIntake
-startIntake
-print finished first script
+print printing something yay!
+Shooter.setShooterSpeed 5000
+Intake.setDeployState DEPLOY
 ```
 
-For more information on how to implement this see: https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#parserjava
+This system uses reflection, so it requires all methods that want to be called to be `public` and either `static` or for the class that contains that method to have a `public static getInstance()` method. It's preferable that this be used along with making the class a singleton, but its only required that the `getInstance()` method returns an object reference that can be used to invoke the method. Apart from making sure that the methods can be invoked there is no other configuration that you need to do!
+
+**NOTE:** The fist 2 method call are actually not executed using reflection, but are instead hardcoded in.
+
+If you want to test out the scripting functionality in the GUI, but haven't implemented the robot side yet you can download [this sample file](https://gist.github.com/varun7654/e69dd4c0578c0fe5f52bad9c5f69b9d6) and put it into the [folder that stores your config file](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#lauch-the-app-and-find-your-config).
 
 ## About the warning symbol
-If you see a warning icon that means something is probably wrong. NOTE: The warning symbol does not prevent you from doing anything. It simply exist to alert you to an issue.
+If you see a warning icon that means something is probably wrong. NOTE: The warning symbol does not prevent you from doing anything. It simply exists to alert you to an issue.
+
+On a trajectory it means that the current does not start at the end of the last path.
+
+On a script it means that it failed to parse and will likely not execute properly on the robot code. 
 
 ![](https://media.discordapp.net/attachments/583684428438568961/915084858865369128/unknown.png)
 
