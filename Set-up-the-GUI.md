@@ -17,9 +17,9 @@ We're working on getting removing all hardcoded values so that there will be no 
 | Linux (if `XDG_CONFIG_HOME` is not present) | `~/.config/AutoBuilder`             |
 
 ## `scriptMethods` Set up your script methods 
-This is the list of methods that your robot can execute. It should match all the cases in the switch statement in [Parser.java](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#parserjava). 
+This is ignored unless [`useReflection`](a) is set to false.
 
-This list is used for error checking your scripts in the GUI and giving you a simple warning if something is wrong. However, it will not prevent you from uploading your auto to the robot and executing it there. If you don't set this up you will simply see a warning that you script is invalid. It will not prevent you from using the app.
+See: [I don't want to use reflection](https://github.com/FRC3476/AutoBuilder/wiki/Read-me-if-you-don't-want-to-use-reflection)
 
 Default: `"scriptMethods" : [ "print", "sleep" ]`
 
@@ -31,7 +31,19 @@ Default : `"teamNumber" : 3476`
 ## Set your robot dimensions 
 This is used to determine the bounding box preview that is seen when dragging points around the field. Units are in meters.
 
-Defualt `"robotLength" : 0.9191625, "robotWidth" : 0.9229725`
+Defualt: `"robotLength" : 0.9191625, "robotWidth" : 0.9229725`
+
+## `networkTablesEnabled` Enable/Disable Networktables
+If you are getting lag spikes while using the app and are not connected to the robot you can disable networktables to fix the lag spikes.
+
+**Warning:** You will not be able to connect to the robot if you disable this.
+
+Default: `"networkTablesEnabled" : true`
+
+## `useReflection` Decide if you want to use reflection
+Keep this value set to true if you want to use the reflection powered scripting features. Keep this enabled unless you have a reason to disable it.
+
+Default: `"useReflection" : true`
 
 # `pathingConfig` Pathing config
 This section is what powers the path preview. **You must set this up correctly for your robot to work. Failure to do so will cause all sorts of weird behavior.** These values need to be the real values that your robot uses. **The path is calculated in the GUI using the following values. Changing these same values in the robot code will have no effect on the path that the robot drives!!** 
