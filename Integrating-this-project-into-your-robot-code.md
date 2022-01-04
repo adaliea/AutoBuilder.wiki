@@ -3,14 +3,24 @@
 Now that you've done that lets get started!
 
 # Prerequisites
-1. There are infinitely many ways to implement the robot side of this project so we'll assume a few things to make these instructions simpler.    
+1. There are infinitely many ways to implement the robot side of this project, so we'll assume a few things to make these instructions simpler.    
     a. You are using the `TimedRobot` template
-
-    b. You have Differential Drivetrain (Note: Support for swerve is in our todo list)
 
     c. You have a drive class and can make an autonomous using the WPI trajectory generator. (If you cannot do this there are many tutorials online that you can follow)
 
-    d. You are using Java (nothing is preventing you from using c++. All the example code will be in Java though)
+    d. You are using Java (You can use c++, but you will not be able to use the scripting features that use reflection See: [Read me if you're trying to implement this in C++](https://github.com/FRC3476/AutoBuilder/wiki/Read-me-if-you're-trying-to-implement-this-in-C--))
+
+
+# This is a bit out of data
+## For now you can take a look at our implementation here:
+
+Traditional (West Coast) Drivebase: https://github.com/FRC3476/FRC-2020/tree/2020-robot/src/main/java/frc/auton/guiauto
+
+Swerve Drivebase: https://github.com/FRC3476/Swerve-Code/tree/main/src/main/java/frc/auton/guiauto
+
+We recommend closing the respective repository and opening it in your IDE to more easily navigate around the code.
+
+## Additonally you will still need to follow everything below: [https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#local-autos](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#local-autos)
 
 # Creating the deserializer and autonomous executor
 1. Lets begin by creating a new package to keep everything in. I will be putting placing everything in `java/frc/robot/auton/guiauto/serialization` 
@@ -470,10 +480,10 @@ Inside the **robotPeriodic()** method we need to add the following
         }
     }
 ```
-Here, we're listening for changes to the auto uploaded to network tables. If we detect a change we start deserializing the json. We also update some other network table entries to allow for the notifications in the GUI. There are better ways to check for network table updates. This is just the way we did and tested.
+Here, we're listening for changes to the auto uploaded to network tables. If we detect a change, we start deserializing the json. We also update some other network table entries to allow for the notifications in the GUI. There are better ways to check for network table updates. This is just the way we did and tested.
 
 ## Send the robot position for the live preview
-To support the live preview you also need to continually update the robot position and upload it. Make sure your units are meters.
+To support the live preview, you also need to continually update the robot position and upload it. Make sure your units are meters.
 ```java
     @Override
     public void robotPeriodic() {    
@@ -507,6 +517,16 @@ We also need to upload the enabled status of the robot to tell the GUI when to c
         ...
     }
 ```
+
+## Save information about the code to make scripting work
+```java
+    @Override
+    public void simulationInit() {
+        ClassInformationSender.updateReflectionInformation(new File(OsUtil.getUserConfigDirectory("AutoBuilder") + "/robotCodeData.json"));
+    }
+```
+We're simply using the `simulationInit()` method to load our robot code and save the data we need to allow scripting to work in the gui. Since the robot code is running on the users computer we simply save a json with all the data in the correct location for the GUI. 
+
 
 ## Running the autos
 ### Network Autos
