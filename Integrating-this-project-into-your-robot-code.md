@@ -8,7 +8,7 @@ Now that you've done that lets get started!
 
     c. You have a drive class and can make an autonomous using the WPI trajectory generator. (If you cannot do this there are many tutorials online that you can follow)
 
-    d. You are using Java (You can use c++, but you will not be able to use the scripting features that use reflection See: [Read me if you're trying to implement this in C++](https://github.com/FRC3476/AutoBuilder/wiki/Read-me-if-you're-trying-to-implement-this-in-Cpp))
+    d. You are using Java (You can use c++, but you will not be able to use the scripting features that use reflection See: [I don't want to use reflection](https://github.com/FRC3476/AutoBuilder/wiki/Read-me-if-you-don't-want-to-use-reflection))
 
 
 # This is a bit out of data
