@@ -1,6 +1,6 @@
 # Before you start
-This app stores _most_ of its configuration in json config files. This page will guide you through setting everything up so that you can use the app. Unfortunately, some stuff is still hardcoded and you will need to edit the source code to change this stuff. Fortunately, you can still use the app without editing those values.
-We're working on getting removing all hardcoded values so that there will be no need to edit the source code. 
+This app stores _most_ of its configuration in json config files. This page will guide you through setting everything up so that you can use the app. Unfortunately, some stuff is still hardcoded, and you will need to edit the source code to change this stuff. Fortunately, you can still use the app without editing those values.
+We're working on removing all hardcoded values so that there will be no need to edit the source code. 
 
 **The app saves all its data when it is closed. It will overwrite all changes you have made while the app was open. CLOSE THE APP BEFORE YOU EDIT THE CONFIGS.**
 
@@ -17,7 +17,7 @@ We're working on getting removing all hardcoded values so that there will be no 
 | Linux (if `XDG_CONFIG_HOME` is not present) | `~/.config/AutoBuilder`             |
 
 ## `scriptMethods` Set up your script methods 
-This is ignored unless [`useReflection`](a) is set to false.
+This is ignored unless [`useReflection`](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#usereflection-decide-if-you-want-to-use-reflection) is set to false.
 
 See: [I don't want to use reflection](https://github.com/FRC3476/AutoBuilder/wiki/Read-me-if-you-don't-want-to-use-reflection)
 
@@ -189,7 +189,7 @@ To do this:
 You probably don't need to change them, but here what they do anyways. 
 
 ## `selectedAuto` Selected Auto
-This determines which the GUI should read/save to. 
+This determines the file which the GUI should read/save to. 
 
 Default: `"selectedAuto" : "auto.json"`
 
@@ -202,3 +202,8 @@ Default `"pointScaleFactor" : 129.70079`
 This is how many pixels the background image is translated. The defualt it moving the image to the left 422 pixel and down 589 pixels. This is done so that (0,0) in the application space is equivalent to the (0,0) on the image.
 
 Default: `"originX" : -422.0, "originY" : -589.0`
+
+## `robotCodeDataFile` Robot Code Data
+Determines where the robot should look for the robot code data file.
+
+Default: `"robotCodeDataFile" : "robotCodeData.json"`
