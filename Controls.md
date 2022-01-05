@@ -13,9 +13,7 @@ Click on the "plus" towards the bottom right corner.
 
 # Moving points around
 Simply click on a point and drag it around.
-Currently the earlier points on the robot path are selected first -- even when another closer point is available. 
-If you are having this issue, try zooming in or moving further away from the unwanted point that is being selected.
-A rework of this system is also planned to address this issue.
+If the wrong point is being selected, try zooming out and moving further away from the point that is being improperly selected.
 
 # Deleting points
 Right clicking on a point will delete it. On a trackpad you can perform a two finger click.
