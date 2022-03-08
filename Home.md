@@ -1,6 +1,6 @@
 Welcome to the AutoBuilder wiki!
 
-**This wiki is currently under construction and will receive more updates as time goes on**
+# **These docs are out of data. They will be update early in the 2022 offseason**
 
 ## Current Pages
 1. [About](https://github.com/FRC3476/AutoBuilder/wiki/About)
