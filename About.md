@@ -1,3 +1,5 @@
+# **The documentation is currently out of data. It will be worked on during the 2022 offseason**
+
 **This wiki is currently under construction and will receive more updates as time goes on**
 
 This tool was designed to make making autos extremely simple. The goal for this project is to eventually make making autos so easy that anyone - even non programmers can pick up this tool and use it to make autos for their projects. 
