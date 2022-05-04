@@ -63,7 +63,7 @@ AutonomousContainer.getInstance().initialize(
 ### Send your robot's pose to the gui
 Inside your `robotPeriodic` function or any other periodic loop/thread you can call `AutonomousContainer.getInstance().TO_BE_IMPLEMENTED` to send your robot's current pose to the GUI.
 
-### The `AutoBuilderAccessible` Annotation
+### The `@AutoBuilderAccessible` Annotation
 The code is able to execute static methods and all methods inside singleton classes without any extra configuration. If you need call methods using an instance in a non-singleton class do the following:
 
 1. Annotate a field or method that returns the instance with `@AutoBuilderAccessible`
