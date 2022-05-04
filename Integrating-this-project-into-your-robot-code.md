@@ -122,4 +122,45 @@ We then need to add an instance of RobotContainer to our init fuction.
   }
 ```
 
+### Running autos
+After we need initialize all the autos, we need put all our auto choices on a dashboard of some kind. Luckily for us there's a convenient method that returns all the loaded autos.
+
+The following code will allow you to quickly add an auto selector to your smart dashboard or shuffleboard.
+ 
+**Robot.java**
+```java
+public class Robot extends TimedRobot {
+    private final SendableChooser<String> autoChooser = new SendableChooser<>();
+    private final SendableChooser<String> sideChooser = new SendableChooser<>();
+
+    @Override
+    public void robotInit() {
+        ...
+        AutonomousContainer.getInstance().getAutonomousNames().forEach(name -> autoChooser.addOption(name, name));
+
+        //Ensure the second String is the name of the folder where your sided autos are located
+        sideChooser.setDefaultOption("Blue", "blue"); 
+        sideChooser.addOption("Red", "red");
+
+        SmartDashboard.putData("Auto choices", autoChooser);
+        SmartDashboard.putData("Red or Blue", sideChooser);    
+    }
+
+    @Override
+    public void autonomousInit() {
+        ...
+        //Run the autos
+        String autoName = autoChooser.getSelected();
+        if (autoName == null) {
+            autoName = "1ball"; // Default auto if none is selected
+        }
+        // If it can't find a sided auto it will try to find a non-sided auto
+        AutonomousContainer.getInstance().runAutonomous(autoName, sideChooser.getSelected(), true);
+    }
+}
+```
+
+If your solution requires it, you can use `AutotonomousContatiner#getAbsoluteAutonomousPaths()` to get a set of paths of the loaded autos.
+
+
 
