@@ -27,7 +27,7 @@ The json file that is saved is also used to recreate the GUI state once it is re
 
 This means that you **cannot** change the robot constraints on the robot side as it will not have any effect on the pre-determined trajectory that is saved on the file. If you want to edit those settings you must do so in the config of this app.
 
-*Remember the GUI only writes to the disk once it is closed!
+*~~Remember the GUI only writes to the disk once it is closed!~~ Newer versions feature autosave!
 
 # How the GUI works
 The GUI is a [LibGDX](https://libgdx.com/) project. LibGDX is a game development library which is perfect for our use case. It gives us the flexibility to be able to do basically everything we want, without being too hard to use.
