@@ -59,11 +59,11 @@ AutonomousContainer.getInstance().initialize(
 ```
 
 ### The `@AutoBuilderAccessible` Annotation
-The code is able to execute static methods and all methods inside singleton classes without any extra configuration. If you need call methods using an instance in a non-singleton class do the following:
+The code is able to execute static methods and all methods inside singleton classes without any extra configuration. If you need to call methods using an instance in a non-singleton class do the following:
 
 1. Annotate a field or method that returns the instance with `@AutoBuilderAccessible`
 
-2. Pass an instance of the class that contains that annotation inside your init method
+2. Pass an instance of the class that contains that annotation at the end of your your [`initialize(...)`](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#call-the-init-fuction) method
 
 Example:
 
