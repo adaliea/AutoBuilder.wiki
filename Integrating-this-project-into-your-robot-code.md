@@ -7,6 +7,10 @@ Now that you've done that lets get started!
 
 2. You are using Java
 
+3. Your robot coordinate system is as follows
+
+![image](https://user-images.githubusercontent.com/59785640/168135087-80ae66f5-5234-4ef0-9570-84a91a3ab5b7.png)
+
 
 ## Installing the library for you robot code
 
