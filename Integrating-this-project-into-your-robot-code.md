@@ -158,5 +158,40 @@ public class Robot extends TimedRobot {
 
 If your solution requires it, you can use `AutotonomousContatiner#getAbsoluteAutonomousPaths()` to get a set of paths of the loaded autos.
 
+-------
+And that's all you need to do to on your robot to run auto using the GUI! If you want to show your robot's position in the GUI, you can continue below to see how to do that.
+
+### Send your robot position to the GUI
+To send your robot's position to the GUI you need to call the static method `RobotPositionSender.addRobotPosition(RobotState)`. RobotState represents the state of your robot at a specified time interval.
+
+Each state also has a name, so you display multiple poses at the same time on the GUI. The state named `Robot Position` is the one that is graphed on the GUI. The additional states and their positions are shown while the robot is driving around and while you hover over the driven path with your mouse. Additionally, the code will only send an updated list of RobotStates once you call `RobotPositionSender.addRobotPosition(RobotState)` with a robot state with the name `Robot Position`. 
+
+Heres a video showing how the path is plotted in the GUI: https://drive.google.com/file/d/1gI_tCxqWerumSZlnWFCpZYQBi6zArBWC/view
+
+**Example Usage:**
+In the periodic function of your robot tracker, you can call `RobotPositionSender.addRobotPosition(...)` with the current robot state
+```java
+            RobotPositionSender.addRobotPosition(new RobotState(
+                    getLastEstimatedPoseMeters(), //The position that is graphed on the GUI
+                    getLastChassisSpeeds().vxMetersPerSecond, // Only shown as you hover over the path
+                    getLastChassisSpeeds().vyMetersPerSecond, // Only shown as you hover over the path
+                    getLastChassisSpeeds().omegaRadiansPerSecond, // Only shown as you hover over the path
+                    currentOdometryTime)); //The time isn't actually used when graphing the robot position. The GUI expects all positions to be sent in sequential order. (ie you can't send a time from 1.9s after you've sent a time from 2.0s) This value is only used when you hover over a path to see the details at that point.
+```
+
+Keep in mind that all `RobotState` constructors without a name field assume that you want to use the default name of `Robot Position`. 
+
+In this next part we're adding a RobotState that is based off our vision data. We'll call the constructor of `RobotState` that doesn't have the velocity parameters since our vision doesn't give us that information. (Note: Internally it just calls the constructor from earlier with the velocity values set to 0)
+```java
+            RobotPositionSender.addRobotPosition(new RobotState(
+                    visionPose.getX(),
+                    visionPose.getY(),
+                    visionPose.getRotation().getRadians(),
+                    getLimelightTime(),
+                    "Vision Pose" //Adding a name here means that this pose won't be plotted. The pose will still be visible when you hover the plotted 'Robot Position' path and when the robot is driving around.
+            ));
+```
+
+
 
 
