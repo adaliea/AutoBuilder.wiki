@@ -7,7 +7,9 @@ Now that you've done that lets get started!
 
 2. You are using Java
 
-3. Your robot coordinate system is as follows
+3. Your robot coordinate system is as follows: (Technically it is possible to edit the (0,0) position by adjusting the position that the field image is rendered. You would need to adjust [this](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#origin-x--y) config value)
+
+`Your alliance` and `Opposing alliance` also doesn't have to refer to "your alliance" and "opposing alliance" and could instead refer to "Blue alliance"/"Red Alliance." In symmetrical fields (like the one below) it's easier to design all your autos for one side and simply duplicate them to have a different autos for both sides and simply make small adjustments to account for errors on the field. In this case the blue side in the GUI would instead represent `Your alliance` and the red side would represent the `Opposing alliance`. On non-symmetrical fields using this this shortcut isn't possible and the red side of the GUI would represent the `Red alliance` and the blue side the `Blue Aliance`. 
 
 ![image](https://user-images.githubusercontent.com/59785640/168135087-80ae66f5-5234-4ef0-9570-84a91a3ab5b7.png)
 
