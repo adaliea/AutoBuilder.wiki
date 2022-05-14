@@ -182,7 +182,7 @@ Below you will also find all the constraints you can add to this list. Simply co
 You will need to add your constraint class manually into the code. After you do that, you need to ensure that constraint will be serialized properly.
 
 To do this:
-1. Add your class as a JsonSubType in `me.varun.autobuilder.wpi.math.trajectory.constraint.TrajectoryConstraint`
+1. Add your class as a JsonSubType in `com.dacubeking.autobuilder.gui.wpi.math.trajectory.constraint.TrajectoryConstraint`
 2. Ensure that you class can get serialized and deserialized properly. You will need to add the proper annotations to your code so that data is read and saved properly. It is probably easier to look at one of the other subtypes in the above class and see how we added the annotations to the WPI classes.
 
 # Other config options
