@@ -1,6 +1,5 @@
 # Before you start
-This app stores _most_ of its configuration in json config files. This page will guide you through setting everything up so that you can use the app. Unfortunately, some stuff is still hardcoded, and you will need to edit the source code to change this stuff. Fortunately, you can still use the app without editing those values.
-We're working on removing all hardcoded values so that there will be no need to edit the source code. 
+This app stores its configuration in json config files. This page will guide you through setting everything up so that you can use the app. 
 
 **The app saves all its data when it is closed. It will overwrite all changes you have made while the app was open. CLOSE THE APP BEFORE YOU EDIT THE CONFIGS.**
 
@@ -199,9 +198,9 @@ This number is used to multiply the positions that are stored in meters to get t
 Default `"pointScaleFactor" : 129.70079`
 
 ## Origin X & Y
-This is how many pixels the background image is translated. The defualt it moving the image to the left 422 pixel and down 589 pixels. This is done so that (0,0) in the application space is equivalent to the (0,0) on the image.
+This is how many pixels the background image is translated. The defualt it moving the image to the left 601 pixel and down 1080 pixels. This is done so that (0,0) in the application space is equivalent to the (0,0) on the image.
 
-Default: `"originX" : -422.0, "originY" : -589.0`
+Default: `"originX" : -601.0, "originY" : -1080.0`
 
 ## `robotCodeDataFile` Robot Code Data
 Determines where the robot should look for the robot code data file.
