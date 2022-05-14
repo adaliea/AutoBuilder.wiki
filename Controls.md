@@ -13,7 +13,6 @@ Click on the "plus" towards the bottom right corner.
 
 # Moving points around
 Simply click on a point and drag it around.
-If the wrong point is being selected, try zooming out and moving further away from the point that is being improperly selected.
 
 # Deleting points
 Right clicking on a point will delete it. On a trackpad you can perform a two finger click.
@@ -22,12 +21,16 @@ Right clicking on a point will delete it. On a trackpad you can perform a two fi
 Right clicking on a path (but not on another point) will create a new point. On a trackpad you can perform a two finger click.
 
 # Connecting paths
-If two paths that execute sequentially don't have the same start and end points you get weird behavior. 
+If two paths that execute sequentially don't have the same start and end points you will get weird behavior. 
 To ensure that two paths have the same end and start points you can connect them.
 To do this drag start of one path near the end of path that executes before it. 
 Drop the path down and click again. The two paths should now have the same end and start point.
 
 ![](https://github.com/FRC3476/AutoBuilder/blob/main/wikiassets/connectingpaths.gif?raw=true)
+
+If you need to switch which point is selected when they are connected you can click in the same area again to switch between them 
+
+https://user-images.githubusercontent.com/59785640/168445429-ed4e36ce-8b87-4d93-bd19-b5c3ceb1d318.mp4
 
 # Using the right-hand panel (aka the Autonomous Timeline)
 The autonomous timeline represents how the auto will run. 
@@ -63,8 +66,9 @@ To reorder items in the Auto Timeline simply drag the step, using the colored se
 Sometimes the robot will need to execute other parts of the robot code during auto.
 The script step allows you easily execute these commands from the GUI.
 It has a basic syntax that can be used to execute robot code.
-Each new line is a new command. Each command contains a method and arguments (optional) that are separated by spaces.
-Comments can be added by starting a line with a `#`
+Each new line is a new command. Each command contains a method and (optional) arguments that are separated by spaces. 
+_Arguments must either be a primitive type, a String, or an Enum._
+Comments can be added by starting a line with a `#`.
 There is no support for semicolons, brackets, or another control loop logic.
 An example of a script is shown below.
 ```
@@ -74,24 +78,27 @@ Shooter.setShooterSpeed 5000
 Intake.setDeployState DEPLOY
 ```
 
-This system uses reflection, so it requires all methods that want to be called to be `public` and either `static` or for the class that contains that method to have a `public static getInstance()` method. It's preferable that this be used along with making the class a singleton, but its only required that the `getInstance()` method returns an object reference that can be used to invoke the method. Apart from making sure that the methods can be invoked there is no other configuration that you need to do!
+This system uses reflection, so it requires all methods that want to be called to be either `static`, for the class that contains it to be a singleton that has a `public static getInstance()` method, or [for a method to be supplied using the `@AutoBuilderInstance` Annotation](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#the-autobuilderaccessible-annotation). Apart from making sure that the methods can be invoked there is no other configuration that you need to do on your robot for this to work!
 
 **NOTE:** The fist 2 method call are actually not executed using reflection, but are instead hardcoded in.
 
 If you want to test out the scripting functionality in the GUI, but haven't implemented the robot side yet you can download [this sample file](https://gist.github.com/varun7654/e69dd4c0578c0fe5f52bad9c5f69b9d6) and put it into the [folder that stores your config file](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#lauch-the-app-and-find-your-config).
 
 ## About the warning symbol
-If you see a warning icon that means something is probably wrong. NOTE: The warning symbol does not prevent you from doing anything. It simply exists to alert you to an issue.
+If you see a warning icon that means something is probably wrong. 
 
-On a trajectory it means that the current does not start at the end of the last path.
+On a trajectory it means that the current path does not start at the end of the last path.
 
-On a script it means that it failed to parse and will likely not execute properly on the robot code. 
+On a script it means that it failed to parse and will not execute properly on the robot code. 
 
 ![](https://media.discordapp.net/attachments/583684428438568961/915084858865369128/unknown.png)
 
 If you see the warning symbol on a path step it means that first point on that path is not the same as the last point on the previous path. Click [here](https://github.com/FRC3476/AutoBuilder/wiki/Controls#connecting-paths) to learn how to fix this.
 
-If you see the warning symbol on a script step it means that your script it likely invalid. The method you are trying to call is probably not listed as a valid method that you can call or your arguments have been deemed invalid. If you are sure that there isn't an issue you can go ahead and ignore this warning. 
+If you see the warning symbol on a script step it means that your script is invalid. The method you are trying to call is probably not a valid method that you can call or your arguments have been deemed invalid. You should be able to hover over the text underlined in red to see exactly what the error is.
+
+![image](https://user-images.githubusercontent.com/59785640/168444537-34186f76-cd94-4adf-88c9-bf4b1ee349c2.png)
+
 
 # Undo & redo
 Undo and redo are supported. Simply press `Ctrl + Z` to undo and `Ctrl + Shift + Z` to redo
