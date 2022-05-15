@@ -16,3 +16,5 @@ This tool was designed to make making autos extremely simple. The goal for this 
 
 # Credits
 2022 Field Renders: MikLast on CD [https://www.chiefdelphi.com/t/2022-top-down-field-renders/399031](https://www.chiefdelphi.com/t/2022-top-down-field-renders/399031)
+
+<a href="https://www.flaticon.com/free-icons/folder" title="folder icons">Folder icons created by Freepik - Flaticon</a>
