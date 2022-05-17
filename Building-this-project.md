@@ -1,8 +1,12 @@
 # Before you start
 
 ## If you just want a compiled build
-1. Click Actions at the top of the page or visit this link: https://github.com/FRC3476/AutoBuilder/actions
-2. Find the latest (closest to the top) action and click on the bold title next to it
+1. Click Actions at the top of the page or visit this link: https://github.com/FRC3476/AutoBuilder/actions/workflows/gradle-build.yml
+2. Find the latest (closest to the top) action that has `Run Gradle on Push` and click on the bold title next to it
+
+![image](https://user-images.githubusercontent.com/59785640/168849224-e5266e2b-d283-4f7f-a51b-5eab57553118.png)
+
+
 3. At the bottom, there should be a text that says Artifacts, with a size next to it
 4. Click the bold text labeled "build-artifacts" to download a zip containing the built jar
 5. You should now be able to just double click the jar and run it!
