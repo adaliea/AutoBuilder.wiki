@@ -13,11 +13,19 @@ Here's an example of our directory structure:
 
 ![image](https://user-images.githubusercontent.com/59785640/168677346-0710499d-6936-44ae-8aa8-9d61e2e92489.png)
 
+We also recommend that you save your autos in a VCS directory and commit changes to it like you commit changes to your code.
+
 # Create your first path
 1. Click the plus button to add a new path. 
 You can drag the endpoints of the path around wherever you like on the field.
-The blue control point represents the rotation of your robot. (The white section of the robot bounding box represents the front of your robot.) (Only visible when holonomic mode is enabled.)
-The green control point represents the 
+The blue control point represents the rotation of your robot. (The white section of the robot bounding box represents the front of your robot.)
+The green control point represents the control vector of the path.
+
+Note: On non-holonomic projects you will notice that the blue control point doesn't exist as the heading is based on the direction that the robot is moving. 
+
+Another Note (Holonomic robots only): The rotation at each point doesn't represent the rotation at that point of the path. Instead, it represents the _target_ rotation at that point. This means that the robot will only beginning to turn to that point once it crosses that point; it will not start turning to that point before that point.
+
+**Important Note:** The first position and rotation of an autonomous represents the initial pose of your robot at the beginning of your autonomous period.
 
 
 
