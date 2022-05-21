@@ -30,7 +30,7 @@ Drop the path down and click again. The two paths should now have the same end a
 
 If you need to switch which point is selected when they are connected you can click in the same area again to switch between them 
 
-https://user-images.githubusercontent.com/59785640/168445429-ed4e36ce-8b87-4d93-bd19-b5c3ceb1d318.mp4
+![switching points](https://user-images.githubusercontent.com/59785640/169630777-9b7903c3-0d29-40e9-9040-c51acece3c92.gif)
 
 # Using the right-hand panel (aka the Autonomous Timeline)
 The autonomous timeline represents how the auto will run. 
