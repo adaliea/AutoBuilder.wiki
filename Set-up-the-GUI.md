@@ -87,7 +87,7 @@ This number is used to connect to your robot. Not setting this will prevent you 
 Default : `"teamNumber" : 3476`
 
 ## Set your robot dimensions 
-This is used to determine the bounding box preview that is seen when dragging points around the field. Units are in meters.
+This is used to determine the bounding box preview that is seen when dragging points around the field. Units are in meters. Its recommended that this dimension include your bumpers.
 
 Defualt: `"robotLength" : 0.9191625, "robotWidth" : 0.9229725`
 
