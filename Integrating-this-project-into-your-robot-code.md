@@ -164,6 +164,25 @@ public class Robot extends TimedRobot {
 
 If your solution requires it, you can use `AutotonomousContatiner#getAbsoluteAutonomousPaths()` to get a set of paths of the loaded autos.
 
+
+### Serialize your code for the Script Blocks
+
+For the Script Blocks to work the GUI needs to know some information about your robot code. To do this we run a method on simulation init to save data about the robot code in a way so that the autobuilder GUI can access that information.
+
+
+In your **Robot.java** class add the following:
+```java
+    @Override
+    public void simulationInit() {
+        ClassInformationSender.updateReflectionInformation("frc");
+    }
+```
+
+You will need to replace `frc` with the root package of your project. This is normally the name of the directory inside `src/main/java`. (It's possible that your root package _is_ `frc`)
+
+![image](https://user-images.githubusercontent.com/59785640/169633122-508071a2-963c-4a08-84fe-d88f44fee24f.png)
+
+
 -------
 And that's all you need to do to on your robot to run auto using the GUI! If you want to show your robot's position in the GUI, you can continue below to see how to do that.
 
