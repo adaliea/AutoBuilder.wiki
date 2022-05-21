@@ -15,8 +15,12 @@ Here's an example of our directory structure:
 
 We also recommend that you save your autos in a VCS directory and commit changes to it like you commit changes to your code.
 
+# The Auto
+We'll be creating an auto similar to the 5-ball auto that we ran at our competitions which can be seen [here](https://youtu.be/nkH3cWh3aaQ?t=28)
+
 # Create your first path
-1. Click the plus button to add a new path. 
+Click the plus button to add a new path. 
+
 You can drag the endpoints of the path around wherever you like on the field.
 The blue control point represents the rotation of your robot. (The white section of the robot bounding box represents the front of your robot.)
 The green control point represents the control vector of the path.
@@ -26,6 +30,30 @@ Note: On non-holonomic projects you will notice that the blue control point does
 Another Note (Holonomic robots only): The rotation at each point doesn't represent the rotation at that point of the path. Instead, it represents the _target_ rotation at that point. This means that the robot will only beginning to turn to that point once it crosses that point; it will not start turning to that point before that point.
 
 **Important Note:** The first position and rotation of an autonomous represents the initial pose of your robot at the beginning of your autonomous period.
+
+Let's begin by creating a path that looks similar to this
+
+![image](https://user-images.githubusercontent.com/59785640/169633251-9376df20-1710-47d4-9f8b-92faf85a20d1.png)
+
+Instead of trying to get the control vector to be perfectly straight (handle with the green dot) we can manually set its direction by setting the X component of the control vector to 0. 
+
+![image](https://user-images.githubusercontent.com/59785640/169633407-594570d3-10f3-4388-9f44-dd17416fd542.png)
+
+_Pro Tip:_ You can hover over any unlabeled textbox to view what kind of values go into it.
+
+**When manually editing the values it's possible to enter invalid numbers.** You'll mainly get this when you input massive numbers, when you input a vector that has a length of 0 or when you have control vectors that are in a straight line with the control vectors facing opposite directions. When this happens the path won't update when you move the points around and you will get a red notification stating that the gui `Could not parametrize a malformed spline`.
+
+We can similarly add set the X position to be the same for both points to ensure that robot is traveling in a straight line
+
+![image](https://user-images.githubusercontent.com/59785640/169634478-894c51d3-a452-480f-b2a5-b905fa2fb37d.png)
+
+
+Every 2 rows represent one point on the path.
+
+![image](https://user-images.githubusercontent.com/59785640/169635271-48b45ae6-55db-45f5-b810-ea59a830d0c0.png)
+
+From right to left, top to bottom, each point has 5 boxes (the rotation box doesn't exist for non-holonomic drivebases): X Position Meters, Y Position Meters, Rotation (degrees), X Control Point, Y Control Point.
+
 
 
 
