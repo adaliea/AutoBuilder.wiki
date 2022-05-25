@@ -82,6 +82,10 @@ This system uses reflection, so it requires all methods that want to be called t
 
 **NOTE:** The fist 2 method call are actually not executed using reflection, but are instead hardcoded in.
 
+**Caution:** Do ***NOT*** catch any interrupted exceptions if you're sleeping ect... Just have your method throw the interrupted exception. The code executing your method will catch the exception for you. The exception is used to kill the auto when it is ended early. (Like when you disable the robot before the auto is completed). If you must catch it for some reason, be sure to rethrow it!
+
+***Likewise*** if you have any while/for loops in methods being executed by the auto you need to check if the current thread has been interrupted and throw an interrupted exception if it is! The easiest way to do this is to add a short `Thead.sleep()` to your loops or you can add `if (Thread.interrupted()) throw new InterruptedException();`
+
 If you want to test out the scripting functionality in the GUI, but haven't implemented the robot side yet you can download [this sample file](https://gist.github.com/varun7654/e69dd4c0578c0fe5f52bad9c5f69b9d6) and put it into the [folder that stores your config file](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#lauch-the-app-and-find-your-config).
 
 ## About the warning symbol
