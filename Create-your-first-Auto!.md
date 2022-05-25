@@ -63,6 +63,8 @@ _[Ensure you've generated the data the AutoBuilder GUI needs before proceeding](
 
 We've now made our robot move from its starting position and to where it can pick up the next ball. We still need to tell the robot to open the intake, run the intake/hopper, and shoot the balls.
 
+[Please read this if you haven't already](https://github.com/FRC3476/AutoBuilder/wiki/Controls#adding-a-script-step)
+
 To add a Script Block press 
 ![image](https://user-images.githubusercontent.com/59785640/170164890-bdd9fb99-53dc-43ac-a523-8c0f7c000092.png).
 
@@ -112,6 +114,32 @@ We also need to turn on the turn on the Intake and Hopper. After doing this our 
 ![image](https://user-images.githubusercontent.com/59785640/170171392-95ab4cc8-cb43-4510-afcd-3e507a069171.png)
 
 _Please excuse our naming conventions (or lack thereof)_
+
+
+# Shooting!
+
+In order to shoot balls, we created a blocking method in our robot code that aims our robot and set the hood angle + flywheel speed to shoot balls. It then waits the correct amount of time for all the balls to fire and the continues.
+
+Unfortunately, this it's only possible to program autos with blocking functions if your autos are running _asynchronously_ from your robot code. (Otherwise you will end up stalling your entire robot code!) To get around this, when a script command is executed, it checks if the returned value is a Boolean. If it is the code will call that method every 20ms until the method returns true. 
+
+To program a shoot method this way you would have a setup function that takes the shoot duration (or number of balls to shoot), hood angle, and shooter speed (If applicable) and sets them to fields to be used by the next function. 
+
+You would then have a `tickShooter`/`updateShooter` method that has no arguments. It would take the fields set by the previous method and set the flywheel speed, hood angle, and turn the robot towards the target. It would then return false until it was done shooting where it would return true. Once it returns true the auto will continue.
+
+_Or_ you could ignore the last 3 paragraphs and stall your entire robot code (which would _probably_ work fine, but isn't something you want to do if you can avoid it!)
+
+Since our code runs autonomous commands asynchronously, we'll just execute a single asynchronous command that just blocks the auto thread. We'll place this in a script block that runs after our path.
+
+**Caution:** Do ***NOT*** catch any interrupted exceptions if you're sleeping ect... Just have your method throw the interrupted exception. The code executing your method will catch the exception for you. The exception is used to kill the auto when it is ended early. (Like when you disable the robot before the auto is completed). If you must catch it for some reason, be sure to rethrow it!
+
+***Likewise*** if you have any while/for loops in methods being executed by the auto you need to check if the current thread has been interrupted and throw an interrupted exception if it is! The easiest way to do this is to add a short `Thead.sleep()` to your loops or you can add `if (Thread.interrupted()) throw new InterruptedException();`
+
+To keep you updated here's how our entire autonomous timeline looks so far:
+
+![image](https://user-images.githubusercontent.com/59785640/170187779-3e339202-20ae-4fb1-81d9-88632eede8aa.png)
+
+
+
 
 
 # TODO: Finish
