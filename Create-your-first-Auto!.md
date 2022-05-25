@@ -139,7 +139,14 @@ To keep you updated here's how our entire autonomous timeline looks so far:
 ![image](https://user-images.githubusercontent.com/59785640/170187779-3e339202-20ae-4fb1-81d9-88632eede8aa.png)
 
 
+# Add another path
 
+We'll then add another path that will pick up the 3rd ball. After that we'll shoot this one ball using the method from above
 
+![image](https://user-images.githubusercontent.com/59785640/170330182-10dbbd5b-431b-488e-960c-27c5f5b1e584.png)
+
+To connect paths together, drag the beginning of a path to the end of the path before it. Then let go of the path and click and again to connect them together. Once you do this, the paths will remain connected together when you drag that point.
+
+![](https://github.com/FRC3476/AutoBuilder/blob/main/wikiassets/connectingpaths.gif?raw=true)
 
 # TODO: Finish
