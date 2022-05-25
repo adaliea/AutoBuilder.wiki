@@ -63,7 +63,7 @@ _[Ensure you've generated the data the AutoBuilder GUI needs before proceeding](
 
 We've now made our robot move from its starting position and to where it can pick up the next ball. We still need to tell the robot to open the intake, run the intake/hopper, and shoot the balls.
 
-[Please read this if you haven't already](https://github.com/FRC3476/AutoBuilder/wiki/Controls#adding-a-script-step)
+[Please read this if you haven't already (Adding a script step)](https://github.com/FRC3476/AutoBuilder/wiki/Controls#adding-a-script-step) (It may not scroll to the correct because of the gifs loading, sorry!)
 
 To add a Script Block press 
 ![image](https://user-images.githubusercontent.com/59785640/170164890-bdd9fb99-53dc-43ac-a523-8c0f7c000092.png).
