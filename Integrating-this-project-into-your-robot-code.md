@@ -184,6 +184,8 @@ You will need to replace `frc` with the root package of your project. This is no
 
 ### Once you've done this, simulate the robot code to make generate the data needed for the gui. 
 
+You will also need to re-run this every time you change the method signature (method name/args) of a function you would like to call from your autos. You _don't_ need to rerun this if you only change the implementation of the method!
+
 #### In VS Code
 
 Press `Crtl` + `Shift` + `P` and type `WPILib: Simulate Robot Code`
