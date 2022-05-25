@@ -52,9 +52,66 @@ Every 2 rows represent one point on the path.
 
 ![image](https://user-images.githubusercontent.com/59785640/169635271-48b45ae6-55db-45f5-b810-ea59a830d0c0.png)
 
-From right to left, top to bottom, each point has 5 boxes (the rotation box doesn't exist for non-holonomic drivebases): X Position Meters, Y Position Meters, Rotation (degrees), X Control Point, Y Control Point.
+From right to left, top to bottom, each point has 5 boxes (Note: The rotation box is linked to the direction of the control vector in non-holonomic mode): X Position Meters, Y Position Meters, Rotation (degrees), X Control Point, Y Control Point.
 
 
+_It wasn't actually necessary to manually set all those values. 99% of the time just eyeballing should fine. I mainly went over all of this to explain everything._
+
+# Create your first script
+
+_[Ensure you've generated the data the AutoBuilder GUI needs before proceeding](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#serialize-your-code-for-the-script-blocks)_
+
+We've now made our robot move from its starting position and to where it can pick up the next ball. We still need to tell the robot to open the intake, run the intake/hopper, and shoot the balls.
+
+To add a Script Block press 
+![image](https://user-images.githubusercontent.com/59785640/170164890-bdd9fb99-53dc-43ac-a523-8c0f7c000092.png).
+
+We want this script block to execute before the path runs so, we'll drag it (click and hold the colored header) and move it above the path. If the block becomes closed, you can click the colored header again to reopen it.
+
+In our code we have an `Intake` subsytem and a `Hopper` subsystem that both need to be turned on in order for the intake to properly work.
+
+Our intake subsystem's name is `Intake` so we'll call `Intake.<method to set intake sol state> <arg>`. In our code this ends up being `Intake.setIntakeSolState OPEN` with `setIntakeSolState` being the method being called and `OPEN` being an enum that is taken as a method parameter.
+
+After its all typed out it looks like this
+
+![image](https://user-images.githubusercontent.com/59785640/170165820-0ddaf606-4ad5-4f9b-af98-fb85a360f584.png)
+
+If we hover over the text we can also see some additional information about the method being executed
+![image](https://user-images.githubusercontent.com/59785640/170165995-e05ef39a-89fb-4f78-a20d-6225b04a5e8d.png)
+
+![image](https://user-images.githubusercontent.com/59785640/170166014-cf1ad96e-c28f-42d0-b9ee-27a637dd162e.png)
+
+![image](https://user-images.githubusercontent.com/59785640/170166039-0e06b727-2800-4aa6-8413-a4f19e30268a.png)
+
+
+Here's the corresponding code in `Intake.java` that's being run
+
+```java
+    public enum IntakeSolState {
+        OPEN, CLOSE
+    }
+
+    public synchronized void setIntakeSolState(IntakeSolState intakeSolState) {
+        SmartDashboard.putString("Intake State", intakeSolState.toString());
+        switch (intakeSolState) {
+            case OPEN:
+                if (Timer.getFPGATimestamp() + Constants.INTAKE_OPEN_TIME < allowIntakeRunTime) {
+                    allowIntakeRunTime = Timer.getFPGATimestamp() + Constants.INTAKE_OPEN_TIME;
+                }
+                intakeSol.set(true);
+                break;
+            case CLOSE:
+                intakeSol.set(false);
+                allowIntakeRunTime = Double.MAX_VALUE;
+        }
+    }
+```
+
+We also need to turn on the turn on the Intake and Hopper. After doing this our Script Block ends up looking like this
+
+![image](https://user-images.githubusercontent.com/59785640/170171392-95ab4cc8-cb43-4510-afcd-3e507a069171.png)
+
+_Please excuse our naming conventions (or lack thereof)_
 
 
 # TODO: Finish
