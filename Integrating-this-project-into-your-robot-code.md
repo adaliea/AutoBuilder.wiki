@@ -167,7 +167,7 @@ If your solution requires it, you can use `AutotonomousContatiner#getAbsoluteAut
 
 ## Serialize your code for the Script Blocks
 
-For the Script Blocks to work the GUI needs to know some information about your robot code. To do this we run a method on simulation init to save data about the robot code in a way so that the autobuilder GUI can access that information.
+For the Script Blocks to work, the GUI needs to know some information about your robot code. To do this we run a method on simulation init to save data about the robot code in a way so that the autobuilder GUI can access that information.
 
 
 In your **Robot.java** class add the following:
