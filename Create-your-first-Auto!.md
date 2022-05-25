@@ -16,7 +16,7 @@ Here's an example of our directory structure:
 We also recommend that you save your autos in a VCS directory and commit changes to it like you commit changes to your code.
 
 # The Auto
-We'll be creating an auto similar to the 5-ball auto that we ran at our competitions which can be seen [here](https://youtu.be/nkH3cWh3aaQ?t=28)
+We'll be creating an auto similar to the 5-ball auto that we ran at our competitions which can be seen [here](https://youtu.be/nkH3cWh3aaQ?t=28) (We'll make some changes to highlight some features!
 
 # Create your first path
 Click the plus button to add a new path. 
@@ -128,7 +128,7 @@ You would then have a `tickShooter`/`updateShooter` method that has no arguments
 
 _Or_ you could ignore the last 3 paragraphs and stall your entire robot code (which would _probably_ work fine, but isn't something you want to do if you can avoid it!)
 
-Since our code runs autonomous commands asynchronously, we'll just execute a single asynchronous command that just blocks the auto thread. We'll place this in a script block that runs after our path.
+Since our code runs autonomous commands asynchronously, we'll just execute a single asynchronous command that just blocks the auto thread. We'll place this in a script block that runs after our path. We'll also turn off our intake before we start shooting.
 
 **Caution:** Do ***NOT*** catch any interrupted exceptions if you're sleeping ect... Just have your method throw the interrupted exception. The code executing your method will catch the exception for you. The exception is used to kill the auto when it is ended early. (Like when you disable the robot before the auto is completed). If you must catch it for some reason, be sure to rethrow it!
 
@@ -136,12 +136,14 @@ Since our code runs autonomous commands asynchronously, we'll just execute a sin
 
 To keep you updated here's how our entire autonomous timeline looks so far:
 
-![image](https://user-images.githubusercontent.com/59785640/170187779-3e339202-20ae-4fb1-81d9-88632eede8aa.png)
+![image](https://user-images.githubusercontent.com/59785640/170338359-0462be68-e9d2-4f8b-aa06-d8cd4cddacf5.png)
 
 
 # Add another path
 
-We'll then add another path that will pick up the 3rd ball. After that we'll shoot this one ball using the method from above
+We'll then add another path that will pick up the 3rd ball. After that we'll shoot this one ball using the method from above.
+
+_Remember:_ On holonomic drivebases, the defined rotation is only the target rotation at that point! The robot will not start rotating to that setpoint until is has _passed_ that point!
 
 ![image](https://user-images.githubusercontent.com/59785640/170330182-10dbbd5b-431b-488e-960c-27c5f5b1e584.png)
 
@@ -149,4 +151,33 @@ To connect paths together, drag the beginning of a path to the end of the path b
 
 ![](https://github.com/FRC3476/AutoBuilder/blob/main/wikiassets/connectingpaths.gif?raw=true)
 
+# Run commands while your robot is driving
+
+You can easily delay a script block to run while your robot is driving by placing a `@time` of `@percent` at the beginning of a script block. (`@t`, `@p` and `@%` work as shorthand versions of the aforementioned tags.)
+
+The syntax should be pretty self explanatory after seeing a few examples:
+
+![image](https://user-images.githubusercontent.com/59785640/170339048-8ef85e4f-ef12-467d-8643-e84f8136479b.png)
+
+![image](https://user-images.githubusercontent.com/59785640/170339107-6822fc7f-ca1a-49b5-b238-73583194b03f.png)
+
+Once you add a delay to a path it will execute with the next trajectory that executes. (Note: The time delay is relative to the start of that path.)
+
+----
+
+![image](https://user-images.githubusercontent.com/59785640/170342348-3432bee7-12a0-45ea-b250-d3413d31a46a.png)
+
+In this example `wow!` will be printed before path starts running.
+
+After 0.1s of the path running `testing123` will be printed along with `what about this?`
+
+After the path being 90% completed `path about to end!` will be printed
+
+
+
+It's probably easiest to delay script by using the time delay (the percent completion ones also get converted to time delays internally as well.)
+We can hover over a portion of the path to get a popup of the wanted state of the robot at that point. That information also includes the time of the path of that point which you can use as your delay.
+
+![image](https://user-images.githubusercontent.com/59785640/170340728-f12b6e1c-90e6-4b81-bc68-78c15f7d26e8.png)
+ 
 # TODO: Finish
