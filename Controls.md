@@ -66,7 +66,7 @@ To reorder items in the Auto Timeline simply drag the step, using the colored se
 Sometimes the robot will need to execute other parts of the robot code during auto.
 The script step allows you easily execute these commands from the GUI.
 It has a basic syntax that can be used to execute robot code.
-Each new line is a new command. Each command contains a method and (optional) arguments that are separated by spaces. 
+Each new line is a new command. Each command contains a Class followed by a `.` and then a method and (optional) arguments that are separated by spaces. 
 _Arguments must either be a primitive type, a String, or an Enum._
 Comments can be added by starting a line with a `#`.
 There is no support for semicolons, brackets, or another control loop logic.
