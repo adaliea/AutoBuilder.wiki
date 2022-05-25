@@ -14,7 +14,7 @@ Now that you've done that lets get started!
 ![image](https://user-images.githubusercontent.com/59785640/168135087-80ae66f5-5234-4ef0-9570-84a91a3ab5b7.png)
 
 
-## Installing the library for you robot code
+# Installing the library for you robot code
 
 1. Begin by adding the maven repository into your `build.gradle`
 ```java
@@ -37,10 +37,10 @@ You will need to replace `VERSION` with the latest version of the robot side of 
 
 Note: You will have other dependencies already. Do not remove them! 
 
-## Integrate the library into your robot code
+# Integrate the library into your robot code
 
 
-### Call the init fuction 
+## Call the init fuction 
 Call the initialize method in `robotInit` inside your `Robot.java`. You should probably make it the last call in your robotInit function. Your IDE should help you fill out everything. 
 
 
@@ -64,7 +64,7 @@ AutonomousContainer.getInstance().initialize(
 );
 ```
 
-### The `@AutoBuilderAccessible` Annotation
+## The `@AutoBuilderAccessible` Annotation
 The code is able to execute static methods and all methods inside singleton classes without any extra configuration. If you need to call methods using an instance in a non-singleton class do the following:
 
 1. Annotate a field or method that returns the instance with `@AutoBuilderAccessible`
@@ -123,7 +123,7 @@ We then need to add an instance of RobotContainer to our init fuction.
   }
 ```
 
-### Running autos
+## Running autos
 After we need initialize all the autos, we need put all our auto choices on a dashboard of some kind. Luckily for us there's a convenient method that returns all the loaded autos (`AutonomousContainer#getAutonomousNames()`).
 
 The following code will allow you to quickly add an auto selector to your smart dashboard or shuffleboard.
@@ -165,7 +165,7 @@ public class Robot extends TimedRobot {
 If your solution requires it, you can use `AutotonomousContatiner#getAbsoluteAutonomousPaths()` to get a set of paths of the loaded autos.
 
 
-### Serialize your code for the Script Blocks
+## Serialize your code for the Script Blocks
 
 For the Script Blocks to work the GUI needs to know some information about your robot code. To do this we run a method on simulation init to save data about the robot code in a way so that the autobuilder GUI can access that information.
 
@@ -181,6 +181,35 @@ In your **Robot.java** class add the following:
 You will need to replace `frc` with the root package of your project. This is normally the name of the directory inside `src/main/java`. (It's possible that your root package _is_ `frc`)
 
 ![image](https://user-images.githubusercontent.com/59785640/169633122-508071a2-963c-4a08-84fe-d88f44fee24f.png)
+
+### Once you've done this, simulate the robot code to make generate the data needed for the gui. 
+
+#### In VS Code
+
+Press `Crtl` + `Shift` + `P` and type `WPILib: Simulate Robot Code`
+
+When you see this menu press OK (the selected boxes don't matter)
+
+![image](https://user-images.githubusercontent.com/59785640/170161923-24278726-cc43-4c72-ae1d-50e90f3ccd8e.png)
+
+
+
+#### In InteliJ Idea
+
+In the Gradle run configurations find the `simulateJava` task and double click it to run it.
+
+![image](https://user-images.githubusercontent.com/59785640/170162500-ceed1697-c0a7-44b3-94ba-6d293ea03b51.png)
+
+
+### Verify that the data has been created
+
+Once you see a message similar to the highlighted one in your console you know that your robot code data has been successfully generated!
+
+![image](https://user-images.githubusercontent.com/59785640/170163019-787a6f6e-daed-4a5c-b6d2-d5e6e06139dd.png)
+
+You can also check you [AutoBuilder folder](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#lauch-the-app-and-find-your-config) and confirm that the `RobotCodeData.json` file exists
+
+![image](https://user-images.githubusercontent.com/59785640/170163298-a09a8020-dc70-4348-8382-1f9064c79714.png)
 
 
 -------
