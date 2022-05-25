@@ -162,7 +162,7 @@ public class Robot extends TimedRobot {
 }
 ```
 
-If your solution requires it, you can use `AutotonomousContatiner#getAbsoluteAutonomousPaths()` to get a set of paths of the loaded autos.
+If your solution requires it, you can use `AutotonomousContatiner#getAbsoluteAutonomousPaths()` to get a set of file paths of the loaded autos.
 
 
 ## Serialize your code for the Script Blocks
