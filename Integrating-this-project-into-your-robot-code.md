@@ -207,7 +207,7 @@ In the Gradle run configurations find the `simulateJava` task and double click i
 
 Once you see a message similar to the highlighted one in your console you know that your robot code data has been successfully generated!
 
-![image](https://user-images.githubusercontent.com/59785640/170163019-787a6f6e-daed-4a5c-b6d2-d5e6e06139dd.png)
+![Found 63 classes with 0 defined instances found.](https://user-images.githubusercontent.com/59785640/170180477-674b2826-31c0-4f7a-af71-590289c23d70.png)
 
 You can also check you [AutoBuilder folder](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#lauch-the-app-and-find-your-config) and confirm that the `RobotCodeData.json` file exists
 
