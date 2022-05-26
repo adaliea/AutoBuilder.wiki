@@ -115,7 +115,7 @@ The max acceleration of the robot
 ## Other constraints
 The `trajectoryConstraints` section is a list of all the constraints that will be applied to the robot path. These are the same constraints that you would add by calling `TrajectoryConfig#addConstraint`
 
-All the default WPI constrains are added by default for your reference. You should simply delete the ones that you will not use.
+All the default WPI constraints are added by default for your reference. You should simply delete the ones that you will not use.
 
 Below you will also find all the constraints you can add to this list. Simply copy the json and change the values to your needs
 
