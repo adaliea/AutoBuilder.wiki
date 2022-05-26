@@ -1,7 +1,7 @@
 # Before you start
 
 ## If you just want a compiled build
-### Release (Stable)
+### Releases (Stable)
 1. Head to [this link](https://github.com/FRC3476/AutoBuilder/releases)
 2. Expand the assets menu
 3. Download the jar file
