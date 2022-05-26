@@ -136,7 +136,7 @@ Since our code runs autonomous commands asynchronously, we'll just execute a sin
 
 To keep you updated here's how our entire autonomous timeline looks so far:
 
-![image](https://user-images.githubusercontent.com/59785640/170338359-0462be68-e9d2-4f8b-aa06-d8cd4cddacf5.png)
+![image](https://user-images.githubusercontent.com/59785640/170390025-983f170c-345b-4ec9-90d3-417e6ca5484e.png)
 
 
 # Add another path
@@ -145,7 +145,7 @@ We'll then add another path that will pick up the 3rd ball. After that we'll sho
 
 _Remember:_ On holonomic drivebases, the defined rotation is only the target rotation at that point! The robot will not start rotating to that setpoint until is has _passed_ that point!
 
-![image](https://user-images.githubusercontent.com/59785640/170330182-10dbbd5b-431b-488e-960c-27c5f5b1e584.png)
+![image](https://user-images.githubusercontent.com/59785640/170390057-e14ecb2a-7cc7-4466-9ce9-3d69b4110e20.png)
 
 To connect paths together, drag the beginning of a path to the end of the path before it. Then let go of the path and click and again to connect them together. Once you do this, the paths will remain connected together when you drag that point.
 
@@ -163,21 +163,74 @@ The syntax should be pretty self explanatory after seeing a few examples:
 
 Once you add a delay to a path it will execute with the next trajectory that executes. (Note: The time delay is relative to the start of that path.)
 
-----
 
-![image](https://user-images.githubusercontent.com/59785640/170342348-3432bee7-12a0-45ea-b250-d3413d31a46a.png)
+![image](https://user-images.githubusercontent.com/59785640/170389409-1ffc51e8-d244-4e88-93f5-7375452dac4b.png)
 
-In this example `wow!` will be printed before path starts running.
+In this example `wow!` will be printed before the path starts running.
 
 After 0.1s of the path running `testing123` will be printed along with `what about this?`
 
 After the path being 90% completed `path about to end!` will be printed
-
-
 
 It's probably easiest to delay script by using the time delay (the percent completion ones also get converted to time delays internally as well.)
 We can hover over a portion of the path to get a popup of the wanted state of the robot at that point. That information also includes the time of the path of that point which you can use as your delay.
 
 ![image](https://user-images.githubusercontent.com/59785640/170340728-f12b6e1c-90e6-4b81-bc68-78c15f7d26e8.png)
  
-# TODO: Finish
+----
+
+In our case we want to turn the intake back on after driving the second path for a bit. 
+
+To do this we'll add the following script before our second path runs:
+
+![image](https://user-images.githubusercontent.com/59785640/170390235-7972fa0b-5b6e-426f-ad0c-59431611c748.png)
+
+# Finishing up the auto and the built-in methods
+
+To grab the 4th and 5th ball we'll make the robot travel in a straight line to the human player station.  We'll also turn the intake back on once we reach closer to the 4th ball
+
+![image](https://user-images.githubusercontent.com/59785640/170391117-9739c154-7477-447c-85d0-7b868bce4fef.png)
+
+----
+
+At this point we need have the robot wait for a bit before continuing. To do this we can make use of the two built in methods which are `print` and `sleep`
+
+_In the future we plan to make a way for you to define non-reflection methods similar to the print and sleep methods that are built in_
+
+To the end of our auto, we'll add:
+
+![image](https://user-images.githubusercontent.com/59785640/170391704-7b10da59-d99d-4b2d-95eb-ce427f6b9e2c.png)
+
+----
+
+After this we can move the robot closer to the goal and shoot the final 2 balls. We'll also close and turn of the intake in the middle of the path.
+
+![image](https://user-images.githubusercontent.com/59785640/170392608-5f50ddaf-ad7e-407f-8bbb-5672162ebb26.png)
+
+
+# Running the auto
+
+By now you've probably noticed the total driving time in the bottom right corner. This can be helpful when you're making adjustments as it allows you to see if the changes you're making are speeding things up. Keep in mind that this doesn't take the execution time of the script blocks into account.
+
+![image](https://user-images.githubusercontent.com/59785640/170392427-ba6449d5-cc5b-4c60-90f9-4d0c46ec8dee.png)
+
+## Testing the auto
+
+[Make sure you enable Networktables if you disabled it!](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#networktablesenabled-enabledisable-networktables)
+
+Simply press the 
+![image](https://user-images.githubusercontent.com/59785640/170392751-692e93a8-d7c1-49ab-be42-ad141673c313.png)
+button to upload the auto to your robot. If you've properly implemented the robot side, you should see some messages appear at the top of the screen as the robot loads the auto and when it's ready for it to run (usually only a couple seconds maximum).
+
+Once the auto finishes loading you can simply enable autonomous inside your driver station and the auto should run!
+
+If you've set up the path preview it should also appear as the robot drives around (in teleop and autonomous). You can use this path thats overlayed to make adjustments as needed.
+
+If you need to clear the path that the robot has drawn press `ctrl` + `backspace`/`delete`
+
+TODO: add a picture of this
+
+
+## Deploying your auto & adding it to your auto chooser
+
+Assuming that you're using the recommended folder structure you should be able to deploy you code and everything should _just work_. (If you've previously uploaded an auto to your robot by pressing the deploy button in the gui, it will override the selected auto in your auto selector. Resart the GUI before you deploy your code if this is the case!) If your autos aren't inside the auto directory of your deploy folder you will need to copy them there and then deploy your code. 
