@@ -1,6 +1,13 @@
 # Before you start
 
 ## If you just want a compiled build
+### Release (Stable)
+1. Head to [this link](https://github.com/FRC3476/AutoBuilder/releases)
+2. Expand the assets menu
+3. Download the jar file
+4. You should now be able to double click the jar and run it!
+
+### Actions (Bleeding Edge)
 1. Click Actions at the top of the page or visit this link: https://github.com/FRC3476/AutoBuilder/actions/workflows/gradle-build.yml
 2. Find the latest (closest to the top) action that has `Run Gradle on Push` and click on the bold title next to it
 
@@ -9,7 +16,7 @@
 
 3. At the bottom, there should be a text that says Artifacts, with a size next to it
 4. Click the bold text labeled "build-artifacts" to download a zip containing the built jar
-5. You should now be able to just double click the jar and run it!
+5. You should now be able to double click the jar and run it!
 
 ## Notes
 **These instructions are based of [https://libgdx.com/dev/setup/](https://libgdx.com/dev/setup/)**
