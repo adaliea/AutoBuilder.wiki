@@ -2,7 +2,7 @@
 
 - [About](https://github.com/FRC3476/AutoBuilder/wiki/About)
 
-- [Building this project](https://github.com/FRC3476/AutoBuilder/wiki/Building-this-project)
+- [Building and Downloading this project](https://github.com/FRC3476/AutoBuilder/wiki/Building-and-Downloading-this-project)
 
 - [How this project works](https://github.com/FRC3476/AutoBuilder/wiki/How-this-project-works)
 
