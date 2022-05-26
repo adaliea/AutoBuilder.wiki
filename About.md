@@ -10,6 +10,10 @@ This tool was designed to make making autos extremely simple. The goal for this 
 5. See how long your auto will take before you deploy. We're using the same trajectory and path planner that your robot uses. What you see is what you will get!
 6. Real-time feedback. The path that your robot drives will be visible in the gui. Use this too see where things are going wrong and quickly fix them.
 
+# Need help?
+
+Feel free to ask for help [here on GitHub discussions](https://github.com/FRC3476/AutoBuilder/discussions/categories/q-a)
+
 # Credits
 2022 Field Renders: MikLast on CD [https://www.chiefdelphi.com/t/2022-top-down-field-renders/399031](https://www.chiefdelphi.com/t/2022-top-down-field-renders/399031)
 
