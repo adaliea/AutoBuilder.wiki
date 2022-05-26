@@ -157,7 +157,7 @@ public class Robot extends TimedRobot {
             autoName = "1ball"; // Default auto if none is selected
         }
         // If it can't find a sided auto it will try to find a non-sided auto
-        AutonomousContainer.getInstance().runAutonomous(autoName, sideChooser.getSelected(), true);
+        AutonomousContainer.getInstance().runAutonomous(autoName, sideChooser.getSelected(), true); // The last boolean is about allowing network autos to run, keep this set to true unless you have a reason to disable them.
     }
 }
 ```
