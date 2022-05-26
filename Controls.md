@@ -55,7 +55,7 @@ Sometimes it is desirable to manually input a position into a path.
 To do this click on the point to highlight it. Then, find the row in the Auto Timeline that has a dark background.
 You can then edit the numbers in the textbox to change the location of that point.
 
-The text boxes are ordered left to right `X`, `Y`, `Rotation (degrees)`
+From right to left, top to bottom, each point has 5 boxes (Note: The rotation box is linked to the direction of the control vector in non-holonomic mode): X Position Meters, Y Position Meters, Rotation (degrees), X Control Point, Y Control Point.
 
 ## Reordering Auto Steps
 To reorder items in the Auto Timeline simply drag the step, using the colored section, to the desired position.
