@@ -5,7 +5,7 @@ Some stuff still needs to be tested, but everything is feature complete
 
 ## Current Pages
 1. [About](https://github.com/FRC3476/AutoBuilder/wiki/About)
-2. [Building this project](https://github.com/FRC3476/AutoBuilder/wiki/Building-this-project)
+2. [Building and Downloading this project](https://github.com/FRC3476/AutoBuilder/wiki/Building-and-Downloading-this-project)
 3. [How this project works](https://github.com/FRC3476/AutoBuilder/wiki/How-this-project-works)
 4. [Integrating this project into your robot code](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code)
 5. [Set up the GUI](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI)
