@@ -1,6 +1,7 @@
 # Welcome to the AutoBuilder wiki!
 
-## **The documentation is currently up to data!**
+## **The documentation is currently up to date as of 5/26/22!** 
+
 Some stuff still needs to be tested, but everything is feature complete
 
 ## Current Pages
