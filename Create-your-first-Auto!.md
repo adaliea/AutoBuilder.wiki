@@ -203,7 +203,7 @@ To the end of our auto, we'll add:
 
 ----
 
-After this we can move the robot closer to the goal and shoot the final 2 balls. We'll also close and turn of the intake in the middle of the path.
+After this we can move the robot closer to the goal and shoot the final 2 balls. We'll also close and turn off the intake in the middle of the path.
 
 ![image](https://user-images.githubusercontent.com/59785640/170392608-5f50ddaf-ad7e-407f-8bbb-5672162ebb26.png)
 
