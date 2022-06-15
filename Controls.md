@@ -86,8 +86,6 @@ This system uses reflection, so it requires all methods that want to be called t
 
 ***Likewise*** if you have any while/for loops in methods being executed by the auto you need to check if the current thread has been interrupted and throw an interrupted exception if it is! The easiest way to do this is to add a short `Thead.sleep()` to your loops or you can add `if (Thread.interrupted()) throw new InterruptedException();`
 
-If you want to test out the scripting functionality in the GUI, but haven't implemented the robot side yet you can download [this sample file](https://gist.github.com/varun7654/e69dd4c0578c0fe5f52bad9c5f69b9d6) and put it into the [folder that stores your config file](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#lauch-the-app-and-find-your-config).
-
 ## About the warning symbol
 If you see a warning icon that means something is probably wrong. 
 
