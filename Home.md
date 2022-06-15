@@ -1,6 +1,6 @@
 # Welcome to the AutoBuilder wiki!
 
-## **The documentation is currently up to date as of 6/15/22!** 
+## **The documentation is up to date as of 6/15/22!** 
 
 ## Current Pages
 1. [About](https://github.com/FRC3476/AutoBuilder/wiki/About)
