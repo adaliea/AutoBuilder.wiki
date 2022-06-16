@@ -244,7 +244,7 @@ To do this:
 2. Ensure that you class can get serialized and deserialized properly. You will need to add the proper annotations to your code so that data is read and saved properly. It is probably easier to look at one of the other subtypes in the above class and see how we added the annotations to the WPI classes.
 
 # Other config options
-You probably don't need to change them, but here what they do anyways. 
+You probably don't need to change them, but here is what they do anyways. 
 
 ## `selectedAuto` Selected Auto
 This determines the file which the GUI should read/save to. 
