@@ -80,7 +80,7 @@ Intake.setDeployState DEPLOY
 
 This system uses reflection, so it requires all methods that want to be called to be either `static`, for the class that contains it to be a singleton that has a `public static getInstance()` method, or [for a method to be supplied using the `@AutoBuilderInstance` Annotation](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#the-autobuilderaccessible-annotation). Apart from making sure that the methods can be invoked there is no other configuration that you need to do on your robot for this to work!
 
-**NOTE:** The fist 2 method call are actually not executed using reflection, but are instead hardcoded in.
+**NOTE:** The first 2 method call are actually not executed using reflection, but are instead hardcoded in.
 
 **Caution:** Do ***NOT*** catch any interrupted exceptions if you're sleeping ect... Just have your method throw the interrupted exception. The code executing your method will catch the exception for you. The exception is used to kill the auto when it is ended early. (Like when you disable the robot before the auto is completed). If you must catch it for some reason, be sure to rethrow it!
 
