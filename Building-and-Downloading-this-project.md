@@ -19,10 +19,10 @@
 5. You should now be able to double click the jar and run it!
 
 ## Notes
-**These instructions are based of [https://libgdx.com/dev/setup/](https://libgdx.com/dev/setup/)**
+**These instructions are based off of [https://libgdx.com/dev/setup/](https://libgdx.com/dev/setup/)**
 
 The instructions assume you want to use InteliJ Idea. If you don't want to you can follow the instructions in the link above.
-Note: You will need to use Java 11+, and can skip the generating a project part
+Note: You will need to use Java 11+, and can skip the generating a project part.
 
 
 # Setting up your IDE
