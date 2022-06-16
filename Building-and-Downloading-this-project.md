@@ -28,11 +28,11 @@ Note: You will need to use Java 11+, and can skip the generating a project part.
 # Setting up your IDE
 I used InteliJ IDEA while working on this project, and I recommend you also use InteliJ IDEA if you will be editing the code.
 
-This project uses JDK 11+: there are different distributions, but [Adoptium](https://adoptium.net/?variant=openjdk11&jvmVariant=hotspot) should fit your needs
+This project uses JDK 11+: there are different distributions, but [Adoptium](https://adoptium.net/?variant=openjdk11&jvmVariant=hotspot) should fit your needs.
 
 At the moment, libGDX projects do not work with JDK 16, as Gretty does not yet support Gradle 7. As a consequence, you are advised to use JDK 11-15!
 
-IDE itself: [InteliJ IDEA](https://www.jetbrains.com/idea/download/) IDEA (the “Community” edition is sufficient)
+IDE itself: [InteliJ IDEA](https://www.jetbrains.com/idea/download/) (the “Community” edition is sufficient).
 
 # Importing the Project
 1. In IntelliJ IDEA, you can choose to open the build.gradle file and select “Open as Project” to get started.
