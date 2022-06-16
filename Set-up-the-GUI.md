@@ -261,6 +261,8 @@ This is how many pixels the background image is translated. The defualt it movin
 
 Default: `"originX" : -601.0, "originY" : -1080.0`
 
+_I'll make these values available at the beginning of each season_
+
 ## `robotCodeDataFile` Robot Code Data
 Determines where the robot should look for the robot code data file.
 
