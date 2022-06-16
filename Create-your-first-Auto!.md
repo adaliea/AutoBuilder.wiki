@@ -13,7 +13,7 @@ Here's an example of our directory structure:
 
 ![image](https://user-images.githubusercontent.com/59785640/168677346-0710499d-6936-44ae-8aa8-9d61e2e92489.png)
 
-We also recommend that you save your autos in a VCS directory and commit changes to it like you commit changes to your code.
+We also recommend that you save your autos in a Version Control System directory and commit changes to it like you commit changes to your code.
 
 # The Auto
 We'll be creating an auto similar to the 5-ball auto that we ran at our competitions which can be seen [here](https://youtu.be/nkH3cWh3aaQ?t=28) (We'll make some changes to highlight some features!
