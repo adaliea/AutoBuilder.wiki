@@ -15,11 +15,11 @@ Small changes should take seconds -- not minutes to complete.
 # How we're storing & running everything
 All the data that this app uses is stored in json. (See [Set up the GUI](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI) to find where your files are stored)
 
-When uploading autos to the robot we simply serialize the json and upload to the robot as a String. The robot that deserializes the string and saves the auto to be run next. 
+When uploading autos to the robot we simply serialize the json and upload to the robot as a String. The robot deserializes the string and saves the auto to be run next. 
 
 The json files that the GUI creates are saved in the deploy folder of the robot code.
 See more details [here](https://github.com/FRC3476/AutoBuilder/wiki/Create-your-first-Auto!#recommended-folder-structure). 
-The code on the robot than searches for these json files and then loads them as autos that can be run.
+The code on the robot then searches for these json files and then loads them as autos that can be run.
 The autos can then be added to the SmartDashboard/Shuffleboard or any other solution that you use.
 
 The json file that is saved is also used to recreate the GUI state once it is reopened. Note for the Trajectory Autonomous Step, both the Trajectory States and point list are saved. The GUI will completely ignore the Trajectory States. The trajectory states are only used on the robot side to determine what path the robot drives.
