@@ -14,7 +14,7 @@ Now that you've done that lets get started!
 ![image](https://user-images.githubusercontent.com/59785640/168135087-80ae66f5-5234-4ef0-9570-84a91a3ab5b7.png)
 
 
-# Installing the library for you robot code
+# Installing the library for your robot code
 
 1. Begin by adding the maven repository into your `build.gradle`
 ```java
@@ -49,7 +49,7 @@ Here is an example of what we have in our code:
 Drive drive = Drive.getInstance();
 RobotTracker robotTracker = RobotTracker.getInstance();
 AutonomousContainer.getInstance().initialize(
-        true, //isHolomoinc - Is the robot using a holonomic drivetrain? (ex: swerve or mecanum)
+        true, //isHolonomic - Is the robot using a holonomic drivetrain? (ex: swerve or mecanum)
         new CommandTranslator(
                 drive::setAutoPath, //The consumer to call to set the new trajectory
                 drive::stopMovement, //The runnable to call to stop the robot from moving
@@ -57,7 +57,7 @@ AutonomousContainer.getInstance().initialize(
                 drive::isFinished, //The boolean supplier to call to check if the trajectory is done. This lambada should return false until the path has been fully (and is within error of the final position/rotation) driven.
                 drive::getAutoElapsedTime, //The double supplier to call to get the elapsed time of the trajectory. This lambada must return 0.0 immediately after a new trajectory is set and should return the elapsed time of the current trajectory that is being driven.
                 robotTracker::resetPosition, //The consumer to call to set the initial pose of the robot at the start of autonomous
-                false //Whether to run the commands on the main thread. If this is ture, the commands will be run on the main thread. If this is false, the commands will be run on the autonomous thread. If you are unsure, it is safer to leave this as true. If you've designed your robot code to be thread safe, you can set this to false. It will allow the methods you call to be blocking which can simplify some code.
+                false //Whether to run the commands on the main thread. If this is true, the commands will be run on the main thread. If this is false, the commands will be run on the autonomous thread. If you are unsure, it is safer to leave this as true. If you've designed your robot code to be thread safe, you can set this to false. It will allow the methods you call to be blocking which can simplify some code.
         ), 
         false, //crashOnError – Should the robot crash on error? If this is enabled, and an auto fails to load, the robot will crash. If this is disabled, the robot will skip the invalid auto and continue to the next one.
         this //timedRobot – The timed robot (should be able to just use the 'this' keyword) to use to create the period function for the autos. This can be null if you're running autos asynchronously.
