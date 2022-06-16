@@ -5,7 +5,7 @@ In the bottom right corner, you should see a folder icon. _Right Click_ it to cr
 
 ## Recommended folder structure
 
-You should save your autos directly inside the `deploy/autos` folder of you source code, so your autos are automatically deployed when you code is.
+You should save your autos directly inside the `deploy/autos` folder of your source code, so your autos are automatically deployed when your code is.
 
 For autos that are different depending on your alliance (blue or red), you will want to place them inside a `red`/`blue` subfolder (ex: `deploy/autos/blue` `deploy/autos/red`.) The autos in both folders should have the same name so [they work with the auto chooser](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#running-autos). For autos that stay the same (regardless of alliance) you can place them in the root `autos` folder (ex: `deploy/autos`.) (This should mainly be reserved for short autos that aren't likely to be affected by slight errors on the field.)
 
@@ -41,7 +41,7 @@ Instead of trying to get the control vector to be perfectly straight (handle wit
 
 _Pro Tip:_ You can hover over any unlabeled textbox to view what kind of values go into it.
 
-**When manually editing the values it's possible to enter invalid numbers.** You'll mainly get this when you input massive numbers, when you input a vector that has a length of 0 or when you have control vectors that are in a straight line with the control vectors facing opposite directions. When this happens the path won't update when you move the points around and you will get a red notification stating that the gui `Could not parametrize a malformed spline`.
+**When manually editing the values it's possible to enter invalid numbers.** You'll mainly get this when you input massive numbers, when you input a vector that has a length of 0 or when you have control vectors that are in a straight line with the control vectors facing opposite directions. When this happens the path won't update when you move the points around and you will get a red notification stating that the GUI `Could not parametrize a malformed spline`.
 
 We can similarly add set the X position to be the same for both points to ensure that robot is traveling in a straight line
 
@@ -78,7 +78,7 @@ After its all typed out it looks like this
 
 ![image](https://user-images.githubusercontent.com/59785640/170165820-0ddaf606-4ad5-4f9b-af98-fb85a360f584.png)
 
-If we hover over the text we can also see some additional information about the method being executed
+If we hover over the text we can also see some additional information about the method being executed:
 ![image](https://user-images.githubusercontent.com/59785640/170165995-e05ef39a-89fb-4f78-a20d-6225b04a5e8d.png)
 
 ![image](https://user-images.githubusercontent.com/59785640/170166014-cf1ad96e-c28f-42d0-b9ee-27a637dd162e.png)
@@ -86,7 +86,7 @@ If we hover over the text we can also see some additional information about the 
 ![image](https://user-images.githubusercontent.com/59785640/170166039-0e06b727-2800-4aa6-8413-a4f19e30268a.png)
 
 
-Here's the corresponding code in `Intake.java` that's being run
+Here's the corresponding code in `Intake.java` that's being run:
 
 ```java
     public enum IntakeSolState {
@@ -109,11 +109,11 @@ Here's the corresponding code in `Intake.java` that's being run
     }
 ```
 
-We also need to turn on the turn on the Intake and Hopper. After doing this our Script Block ends up looking like this
+We also need to turn on the turn on the Intake and Hopper. After doing this our Script Block ends up looking like this.
 
 ![image](https://user-images.githubusercontent.com/59785640/170171392-95ab4cc8-cb43-4510-afcd-3e507a069171.png)
 
-_Please excuse our naming conventions (or lack thereof)_
+_Please excuse our naming conventions (or lack thereof)._
 
 
 # Shooting!
@@ -130,7 +130,7 @@ _Or_ you could ignore the last 3 paragraphs and stall your entire robot code (wh
 
 Since our code runs autonomous commands asynchronously, we'll just execute a single asynchronous command that just blocks the auto thread. We'll place this in a script block that runs after our path. We'll also turn off our intake before we start shooting.
 
-**Caution:** Do ***NOT*** catch any interrupted exceptions if you're sleeping ect... Just have your method throw the interrupted exception. The code executing your method will catch the exception for you. The exception is used to kill the auto when it is ended early. (Like when you disable the robot before the auto is completed). If you must catch it for some reason, be sure to rethrow it!
+**Caution:** Do ***NOT*** catch any interrupted exceptions if you're sleeping etc., just have your method throw the interrupted exception. The code executing your method will catch the exception for you. The exception is used to kill the auto when it is ended early. (Like when you disable the robot before the auto is completed). If you must catch it for some reason, be sure to rethrow it!
 
 ***Likewise*** if you have any while/for loops in methods being executed by the auto you need to check if the current thread has been interrupted and throw an interrupted exception if it is! The easiest way to do this is to add a short `Thead.sleep()` to your loops or you can add `if (Thread.interrupted()) throw new InterruptedException();`
 
@@ -153,7 +153,7 @@ To connect paths together, drag the beginning of a path to the end of the path b
 
 # Run commands while your robot is driving
 
-You can easily delay a script block to run while your robot is driving by placing a `@time` of `@percent` at the beginning of a script block. (`@t`, `@p` and `@%` work as shorthand versions of the aforementioned tags.)
+You can easily delay a script block to run while your robot is driving by placing a `@time` or `@percent` at the beginning of a script block. (`@t`, `@p` and `@%` work as shorthand versions of the aforementioned tags.)
 
 The syntax should be pretty self explanatory after seeing a few examples:
 
@@ -193,9 +193,9 @@ To grab the 4th and 5th ball we'll make the robot travel in a straight line to t
 
 ----
 
-At this point we need have the robot wait for a bit before continuing. To do this we can make use of the two built in methods which are `print` and `sleep`
+At this point we need have the robot wait for a bit before continuing. To do this we can make use of the two built in methods which are `print` and `sleep`.
 
-_In the future we plan to make a way for you to define non-reflection methods similar to the print and sleep methods that are built in_
+_In the future we plan to make a way for you to define non-reflection methods similar to the print and sleep methods that are built in._
 
 To the end of our auto, we'll add:
 
@@ -224,13 +224,13 @@ button to upload the auto to your robot. If you've properly implemented the robo
 
 Once the auto finishes loading you can simply enable autonomous inside your driver station and the auto should run!
 
-If you've set up the path preview it should also appear as the robot drives around (in teleop and autonomous). You can use this path thats overlayed to make adjustments as needed.
+If you've set up the path preview it should also appear as the robot drives around (in teleop and autonomous). You can use this path that's overlaid to make adjustments as needed.
 
-If you need to clear the path that the robot has drawn press `ctrl` + `backspace`/`delete`
+If you need to clear the path that the robot has drawn press `ctrl` + `backspace`/`delete`:
 
 TODO: add a picture of this
 
 
 ## Deploying your auto & adding it to your auto chooser
 
-Assuming that you're using the recommended folder structure you should be able to deploy you code and everything should _just work_. (If you've previously uploaded an auto to your robot by pressing the deploy button in the gui, it will override the selected auto in your auto selector. Resart the GUI before you deploy your code if this is the case!) If your autos aren't inside the auto directory of your deploy folder you will need to copy them there and then deploy your code. 
+Assuming that you're using the recommended folder structure you should be able to deploy your code and everything should _just work_. (If you've previously uploaded an auto to your robot by pressing the deploy button in the GUI, it will override the selected auto in your auto selector. Restart the GUI before you deploy your code if this is the case!) If your autos aren't inside the auto directory of your deploy folder you will need to copy them there and then deploy your code. 
