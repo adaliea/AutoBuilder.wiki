@@ -30,7 +30,7 @@ Note: You will need to use Java 17+, and can skip the generating a project part.
 # Setting up your IDE
 I used InteliJ IDEA while working on this project, and I recommend you also use InteliJ IDEA if you will be editing the code.
 
-This project uses JDK 11+: there are different distributions, but [Adoptium](https://adoptium.net/?variant=openjdk11&jvmVariant=hotspot) should fit your needs.
+This project uses JDK 17+: there are different distributions, but [Adoptium](https://adoptium.net/?variant=openjdk11&jvmVariant=hotspot) should fit your needs.
 
 IDE itself: [InteliJ IDEA](https://www.jetbrains.com/idea/download/) (the “Community” edition is sufficient).
 
