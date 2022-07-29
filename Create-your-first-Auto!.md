@@ -109,7 +109,7 @@ Here's the corresponding code in `Intake.java` that's being run:
     }
 ```
 
-We also need to turn on the turn on the Intake and Hopper. After doing this our Script Block ends up looking like this.
+We also need to turn on the Intake and Hopper. After doing this our Script Block ends up looking like this.
 
 ![image](https://user-images.githubusercontent.com/59785640/170171392-95ab4cc8-cb43-4510-afcd-3e507a069171.png)
 
