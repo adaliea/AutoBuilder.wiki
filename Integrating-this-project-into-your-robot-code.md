@@ -29,8 +29,8 @@ repositories {
 2. Add the dependency to the robot side
 ```java
 dependencies {
-...
-implementation "com.dacubeking:autobuilder-robot:VERSION"
+    ...
+    implementation "com.dacubeking:autobuilder-robot:VERSION"
 }
 ```
 You will need to replace `VERSION` with the latest version of the robot side of the autobuilder. You can find the latest version by going [here](https://maven.dacubeking.com/#/releases/com/dacubeking/autobuilder-robot) and finding the latest version (Default sort method is oldest to newest!)
