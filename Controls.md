@@ -60,7 +60,7 @@ From right to left, top to bottom, each point has 5 boxes (Note: The rotation bo
 ## Reordering Auto Steps
 To reorder items in the Auto Timeline simply drag the step, using the colored section, to the desired position.
 
-![](https://github.com/FRC3476/AutoBuilder/blob/main/wikiassets/draggingautosteps.gif?raw=true) 
+![2022-09-11 21-04-59_1](https://user-images.githubusercontent.com/59785640/189572421-a747ae79-fb08-445d-b1be-faa3a6448db5.gif)
 
 ## Adding a script step
 Sometimes the robot will need to execute other parts of the robot code during auto.
