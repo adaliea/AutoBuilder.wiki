@@ -1,4 +1,4 @@
-- [Home](https://github.com/FRC3476/AutoBuilder/wiki)
+- [Home](Home.md)
 
 - [About](https://github.com/FRC3476/AutoBuilder/wiki/About)
 
