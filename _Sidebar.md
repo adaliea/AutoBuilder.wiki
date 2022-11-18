@@ -1,6 +1,6 @@
 - [Home](Home)
 
-- [About](About.md)
+- [About](About)
 
 - [Building and Downloading this project](https://github.com/FRC3476/AutoBuilder/wiki/Building-and-Downloading-this-project)
 
