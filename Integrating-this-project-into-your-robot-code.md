@@ -1,4 +1,4 @@
-**Before you start it is recommended that you read: [How this project works](https://github.com/FRC3476/AutoBuilder/wiki/How-this-project-works)**
+**Before you start it is recommended that you read: [How this project works](How-this-project-works)**
 
 Now that you've done that lets get started!
 
@@ -7,7 +7,7 @@ Now that you've done that lets get started!
 
 2. You are using Java
 
-3. Your robot coordinate system is as follows: (Technically it is possible to edit the (0,0) position by adjusting the position that the field image is rendered. You would need to adjust [this](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#origin-x--y) config value)
+3. Your robot coordinate system is as follows: (Technically it is possible to edit the (0,0) position by adjusting the position that the field image is rendered. You would need to adjust [this](Set-up-the-GUI#origin-x--y) config value)
 
 `Your alliance` and `Opposing alliance` also doesn't have to refer to "your alliance" and "opposing alliance" and could instead refer to "Blue alliance"/"Red Alliance." In symmetrical fields (like the one below) it's easier to design all your autos for one side and simply duplicate them to have a different autos for both sides and simply make small adjustments to account for errors on the field. In this case the blue side in the GUI would instead represent `Your alliance` and the red side would represent the `Opposing alliance`. On non-symmetrical fields using this this shortcut isn't possible and the red side of the GUI would represent the `Red alliance` and the blue side the `Blue Aliance`. 
 
@@ -69,7 +69,7 @@ The code is able to execute static methods and all methods inside singleton clas
 
 1. Annotate a field or method that returns the instance with `@AutoBuilderAccessible`
 
-2. Pass an instance of the class that contains that annotation at the end of your your [`initialize(...)`](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#call-the-init-fuction) method
+2. Pass an instance of the class that contains that annotation at the end of your your [`initialize(...)`](Integrating-this-project-into-your-robot-code#call-the-init-fuction) method
 
 Example:
 
@@ -209,7 +209,7 @@ Once you see a message similar to the highlighted one in your console you know t
 
 ![Found 63 classes with 0 defined instances found.](https://user-images.githubusercontent.com/59785640/170180477-674b2826-31c0-4f7a-af71-590289c23d70.png)
 
-You can also check you [AutoBuilder folder](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#lauch-the-app-and-find-your-config) and confirm that the `RobotCodeData.json` file exists
+You can also check you [AutoBuilder folder](Set-up-the-GUI#lauch-the-app-and-find-your-config) and confirm that the `RobotCodeData.json` file exists
 
 ![image](https://user-images.githubusercontent.com/59785640/170163298-a09a8020-dc70-4348-8382-1f9064c79714.png)
 

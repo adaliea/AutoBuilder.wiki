@@ -3,10 +3,10 @@
 ## **The documentation is up to date as of 9/11/22!** 
 
 ## Current Pages
-1. [About](https://github.com/FRC3476/AutoBuilder/wiki/About)
-2. [Building and Downloading this project](https://github.com/FRC3476/AutoBuilder/wiki/Building-and-Downloading-this-project)
-3. [How this project works](https://github.com/FRC3476/AutoBuilder/wiki/How-this-project-works)
-4. [Integrating this project into your robot code](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code)
-5. [Set up the GUI](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI)
-6. [Create your first Auto!](https://github.com/FRC3476/AutoBuilder/wiki/Create-your-first-Auto!)
-7. [Controls ](https://github.com/FRC3476/AutoBuilder/wiki/Controls)
+1. [About](About)
+2. [Building and Downloading this project](Building-and-Downloading-this-project)
+3. [How this project works](How-this-project-works)
+4. [Integrating this project into your robot code](Integrating-this-project-into-your-robot-code)
+5. [Set up the GUI](Set-up-the-GUI)
+6. [Create your first Auto!](Create-your-first-Auto!)
+7. [Controls ](Controls)

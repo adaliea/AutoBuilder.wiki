@@ -13,12 +13,12 @@ It needs to be easy to create and test changes.
 Small changes should take seconds -- not minutes to complete. 
 
 # How we're storing & running everything
-All the data that this app uses is stored in json. (See [Set up the GUI](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI) to find where your files are stored)
+All the data that this app uses is stored in json. (See [Set up the GUI](Set-up-the-GUI) to find where your files are stored)
 
 When uploading autos to the robot we simply serialize the json and upload to the robot as a String. The robot deserializes the string and saves the auto to be run next. 
 
 The json files that the GUI creates are saved in the deploy folder of the robot code.
-See more details [here](https://github.com/FRC3476/AutoBuilder/wiki/Create-your-first-Auto!#recommended-folder-structure). 
+See more details [here](Create-your-first-Auto!#recommended-folder-structure). 
 The code on the robot then searches for these json files and then loads them as autos that can be run.
 The autos can then be added to the SmartDashboard/Shuffleboard or any other solution that you use.
 

@@ -78,7 +78,7 @@ Shooter.setShooterSpeed 5000
 Intake.setDeployState DEPLOY
 ```
 
-This system uses reflection, so it requires all methods that want to be called to be either `static`, for the class that contains it to be a singleton that has a `public static getInstance()` method, or [for a method to be supplied using the `@AutoBuilderInstance` Annotation](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#the-autobuilderaccessible-annotation). Apart from making sure that the methods can be invoked there is no other configuration that you need to do on your robot for this to work!
+This system uses reflection, so it requires all methods that want to be called to be either `static`, for the class that contains it to be a singleton that has a `public static getInstance()` method, or [for a method to be supplied using the `@AutoBuilderInstance` Annotation](Integrating-this-project-into-your-robot-code#the-autobuilderaccessible-annotation). Apart from making sure that the methods can be invoked there is no other configuration that you need to do on your robot for this to work!
 
 **NOTE:** The first 2 method call are actually not executed using reflection, but are instead hardcoded in.
 
@@ -95,7 +95,7 @@ On a script it means that it failed to parse and will not execute properly on th
 
 ![](https://media.discordapp.net/attachments/583684428438568961/915084858865369128/unknown.png)
 
-If you see the warning symbol on a path step it means that first point on that path is not the same as the last point on the previous path. Click [here](https://github.com/FRC3476/AutoBuilder/wiki/Controls#connecting-paths) to learn how to fix this.
+If you see the warning symbol on a path step it means that first point on that path is not the same as the last point on the previous path. Click [here](Controls#connecting-paths) to learn how to fix this.
 
 If you see the warning symbol on a script step it means that your script is invalid. The method you are trying to call is probably not a valid method that you can call or your arguments have been deemed invalid. You should be able to hover over the text underlined in red to see exactly what the error is.
 

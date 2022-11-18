@@ -5,6 +5,6 @@ The scripting part of the app uses reflection in order to discover and invoke me
 The ability to execute code without using reflection is planned to return in the future!
 
 # What can I do if I don't want to use reflection?
-1. [Open your config](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#scriptmethods-set-up-your-script-methods)
-2. [Add all the methods that you want to use to the config](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#scriptmethods-set-up-your-script-methods)
-3. [Disable reflection](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#usereflection-decide-if-you-want-to-use-reflection)
+1. [Open your config](Set-up-the-GUI#scriptmethods-set-up-your-script-methods)
+2. [Add all the methods that you want to use to the config](Set-up-the-GUI#scriptmethods-set-up-your-script-methods)
+3. [Disable reflection](Set-up-the-GUI#usereflection-decide-if-you-want-to-use-reflection)

@@ -18,10 +18,10 @@ This app stores its configuration in json config files. This page will guide you
 | Linux (if `XDG_CONFIG_HOME` is not present) | `~/.config/AutoBuilder`             |
 
 # The config values you actually need to change
-1. [Set up your team number](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#teamnumber-set-your-team-number)
-2. [Set up your robot length and width](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#set-your-robot-dimensions)
-3. [Disable Network Tables if you aren't currently working with your robot](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#networktablesenabled-enabledisable-networktables)
-4. [Set up your pathing config](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#pathingconfig-pathing-config)
+1. [Set up your team number](Set-up-the-GUI#teamnumber-set-your-team-number)
+2. [Set up your robot length and width](Set-up-the-GUI#set-your-robot-dimensions)
+3. [Disable Network Tables if you aren't currently working with your robot](Set-up-the-GUI#networktablesenabled-enabledisable-networktables)
+4. [Set up your pathing config](Set-up-the-GUI#pathingconfig-pathing-config)
 
 ## Example config
 
@@ -75,9 +75,9 @@ Below is the config file that we use for our swerve robot.
 The rest of the values in the config should work with their default values!
 
 ## `scriptMethods` Set up your script methods 
-This is ignored unless [`useReflection`](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#usereflection-decide-if-you-want-to-use-reflection) is set to false.
+This is ignored unless [`useReflection`](Set-up-the-GUI#usereflection-decide-if-you-want-to-use-reflection) is set to false.
 
-See: [I don't want to use reflection](https://github.com/FRC3476/AutoBuilder/wiki/Read-me-if-you-don't-want-to-use-reflection)
+See: [I don't want to use reflection](Read-me-if-you-don't-want-to-use-reflection)
 
 Default: `"scriptMethods" : [ "print", "sleep" ]`
 

@@ -7,7 +7,7 @@ In the bottom right corner, you should see a folder icon. _Right Click_ it to cr
 
 You should save your autos directly inside the `deploy/autos` folder of your source code, so your autos are automatically deployed when your code is.
 
-For autos that are different depending on your alliance (blue or red), you will want to place them inside a `red`/`blue` subfolder (ex: `deploy/autos/blue` `deploy/autos/red`.) The autos in both folders should have the same name so [they work with the auto chooser](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#running-autos). For autos that stay the same (regardless of alliance) you can place them in the root `autos` folder (ex: `deploy/autos`.) (This should mainly be reserved for short autos that aren't likely to be affected by slight errors on the field.)
+For autos that are different depending on your alliance (blue or red), you will want to place them inside a `red`/`blue` subfolder (ex: `deploy/autos/blue` `deploy/autos/red`.) The autos in both folders should have the same name so [they work with the auto chooser](Integrating-this-project-into-your-robot-code#running-autos). For autos that stay the same (regardless of alliance) you can place them in the root `autos` folder (ex: `deploy/autos`.) (This should mainly be reserved for short autos that aren't likely to be affected by slight errors on the field.)
 
 Here's an example of our directory structure:
 
@@ -59,11 +59,11 @@ _It wasn't actually necessary to manually set all those values. 99% of the time 
 
 # Create your first script
 
-_[Ensure you've generated the data the AutoBuilder GUI needs before proceeding](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#serialize-your-code-for-the-script-blocks)_
+_[Ensure you've generated the data the AutoBuilder GUI needs before proceeding](Integrating-this-project-into-your-robot-code#serialize-your-code-for-the-script-blocks)_
 
 We've now made our robot move from its starting position and to where it can pick up the next ball. We still need to tell the robot to open the intake, run the intake/hopper, and shoot the balls.
 
-[Please read this if you haven't already (Adding a script step)](https://github.com/FRC3476/AutoBuilder/wiki/Controls#adding-a-script-step) (It may not scroll to the correct because of the gifs loading, sorry!)
+[Please read this if you haven't already (Adding a script step)](Controls#adding-a-script-step) (It may not scroll to the correct because of the gifs loading, sorry!)
 
 To add a Script Block press 
 ![image](https://user-images.githubusercontent.com/59785640/170164890-bdd9fb99-53dc-43ac-a523-8c0f7c000092.png).
@@ -216,7 +216,7 @@ By now you've probably noticed the total driving time in the bottom right corner
 
 ## Testing the auto
 
-[Make sure you enable Networktables if you disabled it!](https://github.com/FRC3476/AutoBuilder/wiki/Set-up-the-GUI#networktablesenabled-enabledisable-networktables)
+[Make sure you enable Networktables if you disabled it!](Set-up-the-GUI#networktablesenabled-enabledisable-networktables)
 
 Simply press the 
 ![image](https://user-images.githubusercontent.com/59785640/170392751-692e93a8-d7c1-49ab-be42-ad141673c313.png)
