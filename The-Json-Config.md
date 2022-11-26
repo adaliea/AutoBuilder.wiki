@@ -254,7 +254,7 @@ Default: `"selectedAuto" : "auto.json"`
 ## `pointScaleFactor` Point Scale Factor
 This number is used to multiply the positions that are stored in meters to get their pixel position to be able to render them.
 
-Default `"pointScaleFactor" : 129.70079`
+Default `"pointScaleFactor" : 159.96748`
 
 ## Origin X & Y
 This is how many pixels the background image is translated. The defualt it moving the image to the left 601 pixel and down 1080 pixels. This is done so that (0,0) in the application space is equivalent to the (0,0) on the image.
