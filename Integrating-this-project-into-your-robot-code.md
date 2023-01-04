@@ -118,11 +118,62 @@ We then need to add an instance of RobotContainer to our init fuction.
             ),
             false,
             this,
-            m_robotContainer // You can add as many instances as you would like here (Object...)
+            m_robotContainer // You can add as many instances as you want here (Object...)
     );
   }
 ```
 
+Example 2:
+We have a subsystem that has a method that creates a command and returns it. ([Like this example intake subsystem](https://github.com/wpilibsuite/allwpilib/blob/main/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/rapidreactcommandbot/subsystems/Intake.java))
+
+To use this Command, we'll first need to save it to a field where the AutoBuilder can see it. We'll make a field in our `RobotContainer` class and set it's value to the return of the method that creates the Command. Once we have the field with its value set to the Command we want, we can annotate it with the `@AutoBuilderAccessible` annotation. Once you've annotated the field the AutoBuilder will automatically grab the Command and you'll be able to use  it in your Autonomouses.
+
+```java
+  private final Intake m_intake = new Intake();
+
+  @AutoBuilderAccessible
+  CommandBase intakeCommand = m_intake.intakeCommand();
+```
+
+Since these anonymous commands don't have a class name, they are automatically aliased with the name of the field you annotated. You can also manually set an alias by specifying a value for `alias`.
+
+```java
+  private final Intake m_intake = new Intake();
+
+  @AutoBuilderAccessible(alias = "OpenIntake")
+  CommandBase intakeCommand = m_intake.intakeCommand(); // This command is aliased with the name OpenIntake
+
+  @AutoBuilderAccessible(alias = "example")
+  Command exampleCommand = new ExampleCommand(); // This command is aliased with the name "example"
+```
+
+Once you alias a command, you must call it with the alias. The original name will no longer work.
+
+
+### The `@RequireWait` annotation
+Normally commands that you call from the AutoBuilder are run asynchronously from the auto by the command scheduler. For most things (triggering pneumatics, turning motors on/off), this is fine and actually preferable. 
+
+For certain commands (like a shoot command), you may want to require that the auto waits for the command to finish executing before continuing. To do this, annotate either the field that contains the instance the AutoBuilder will use for that command or the command class with the `@RequireWait` annotation.
+
+```java
+  @AutoBuilderAccessible
+  @RequireWait
+  CommandBase intakeCommand = m_intake.intakeCommand();
+  
+  @AutoBuilderAccessible
+  @RequireWait
+  Command exampleCommand = new ExampleCommand();
+```
+
+```java
+@RequireWait
+public class ExampleCommand extends CommandBase {
+    /** Creates a new ExampleCommand. */
+    public ExampleCommand() {
+        // Use addRequirements() here to declare subsystem dependencies.
+    }
+...
+```
 ## Running autos
 After we need initialize all the autos, we need put all our auto choices on a dashboard of some kind. Luckily for us there's a convenient method that returns all the loaded autos (`AutonomousContainer#getAutonomousNames()`).
 
