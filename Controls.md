@@ -84,7 +84,10 @@ To call a (WPI) Command, simply type the Command's name. You'll know that the co
 If your Command's class is anonymous, the class will automatically be aliased with the Field's name that contained the instance that the AutoBuilder Grabbed. [See more on this here.](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#example-2)
 
 ![image](https://user-images.githubusercontent.com/59785640/210484609-7e0bd405-3b4b-4f51-a78a-e6b894194fe5.png)
- 
+
+If you want to cancel a command, type out the command as if you were trying to call it, and then type our `cancel` as the first and only argument.
+
+![image](https://user-images.githubusercontent.com/59785640/210522305-d015e2e4-2741-4be7-ac06-a8751ee9671f.png) 
 
 ### Executing any method
 Each new line is a new method call. Each method call contains a Class followed by a `.` and then a method and (optional) arguments that are separated by spaces. 
