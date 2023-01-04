@@ -64,10 +64,13 @@ To reorder items in the Auto Timeline simply drag the step, using the colored se
 
 ## Adding a script step
 Sometimes the robot will need to execute other parts of the robot code during auto.
-The script step allows you easily execute these commands from the GUI.
+The script step allows you easily execute any part of your robot code from the GUI.
+
 It has a basic syntax that can be used to execute robot code.
+
 Comments can be added by starting a line with a `#`.
-There is no support for semicolons, brackets, or other control loop logic.
+
+There is no support for semicolons, brackets, or other control loop logic. The complex control logic should be part of your robot code, not your auto.
 
 This system uses reflection, so it requires all methods that want to be called to be either `static`, for the class that contains it to be a singleton that has a `public static getInstance()` method, or [for a method to be supplied using the `@AutoBuilderInstance` Annotation](Integrating-this-project-into-your-robot-code#the-autobuilderaccessible-annotation). Apart from ensuring that the methods can be invoked, there is no other configuration you need to do on your robot for this to work!
 
