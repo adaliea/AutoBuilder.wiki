@@ -71,7 +71,7 @@ The code is able to execute static methods and all methods inside singleton clas
 
 2. Pass an instance of the class that contains that annotation at the end of your your [`initialize(...)`](Integrating-this-project-into-your-robot-code#call-the-init-fuction) method
 
-Example:
+#### Example:
 
 We have a RobotContainer class that contains many commands that we would like to call. We begin by annotating the fields that contain instances that we would like the auto to have access to.
 
@@ -123,7 +123,7 @@ We then need to add an instance of RobotContainer to our init fuction.
   }
 ```
 
-Example 2:
+#### Example 2:
 We have a subsystem that has a method that creates a command and returns it. ([Like this example intake subsystem](https://github.com/wpilibsuite/allwpilib/blob/main/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/rapidreactcommandbot/subsystems/Intake.java))
 
 To use this Command, we'll first need to save it to a field where the AutoBuilder can see it. We'll make a field in our `RobotContainer` class and set it's value to the return of the method that creates the Command. Once we have the field with its value set to the Command we want, we can annotate it with the `@AutoBuilderAccessible` annotation. Once you've annotated the field the AutoBuilder will automatically grab the Command and you'll be able to use  it in your Autonomouses.
