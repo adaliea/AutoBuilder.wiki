@@ -69,7 +69,11 @@ It has a basic syntax that can be used to execute robot code.
 Comments can be added by starting a line with a `#`.
 There is no support for semicolons, brackets, or other control loop logic.
 
+This system uses reflection, so it requires all methods that want to be called to be either `static`, for the class that contains it to be a singleton that has a `public static getInstance()` method, or [for a method to be supplied using the `@AutoBuilderInstance` Annotation](Integrating-this-project-into-your-robot-code#the-autobuilderaccessible-annotation). Apart from ensuring that the methods can be invoked, there is no other configuration you need to do on your robot for this to work!
+
 ### Command Based
+If you want to schedule a command from your auto. You'll first need to annotate the Command using the [@AutoBuilderAccessible annotation](Integrating-this-project-into-your-robot-code#the-autobuilderaccessible-annotation)
+
 To call a (WPI) Command, simply type the Command's name. You'll know that the command will execute if the text that contains the name of the command turns Dark Teal. The commands will be executed by the Command Scheduler, and the AutoBuilder will not wait for the Command to complete unless you [tell the AutoBuilder to do that](Integrating-this-project-into-your-robot-code#the-requirewait-annotation). 
 
 ![image](https://user-images.githubusercontent.com/59785640/210483290-34e05705-9759-4c68-a4cc-8048ffe761a2.png)
@@ -90,13 +94,30 @@ Shooter.setShooterSpeed 5000
 Intake.setDeployState DEPLOY
 ```
 
-This system uses reflection, so it requires all methods that want to be called to be either `static`, for the class that contains it to be a singleton that has a `public static getInstance()` method, or [for a method to be supplied using the `@AutoBuilderInstance` Annotation](Integrating-this-project-into-your-robot-code#the-autobuilderaccessible-annotation). Apart from making sure that the methods can be invoked there is no other configuration that you need to do on your robot for this to work!
-
 **NOTE:** The first 2 method call are actually not executed using reflection, but are instead hardcoded in.
 
-**Caution:** Do ***NOT*** catch any interrupted exceptions if you're sleeping ect... Just have your method throw the interrupted exception. The code executing your method will catch the exception for you. The exception is used to kill the auto when it is ended early. (Like when you disable the robot before the auto is completed). If you must catch it for some reason, be sure to rethrow it!
+**Caution:** Do ***NOT*** catch any interrupted exceptions if you're sleeping, etc... Just have your method throw the interrupted exception. The code executing your method will catch the exception for you. The exception is used to kill the auto when it is ended early. (Like when you disable the robot before the auto is completed). If you must catch it for some reason, be sure to rethrow it!
 
 ***Likewise*** if you have any while/for loops in methods being executed by the auto you need to check if the current thread has been interrupted and throw an interrupted exception if it is! The easiest way to do this is to add a short `Thead.sleep()` to your loops or you can add `if (Thread.interrupted()) throw new InterruptedException();`
+
+#### Repeatedly Calling a Method
+
+If you want, the AutoBuilder can repeatedly call your method with a 20ms period if you a) annotate it with the @RequireWait annotation and b) have it return a boolean of false. If you want the AutoBuilder to stop calling your method, you return true in that method.
+
+*Potential Use Case:*
+Repeatedly calling an aiming method until the robot has aimed at the target.
+
+```java
+  @RequireWait
+  public boolean aimRobot(double targetAngle) {
+    Rotation2d robotHeading = m_drive.getHeading();
+    m_drive.arcadeDriveCommand(
+        () -> 0,
+        () -> turnPidController.calculate(robotHeading.getDegrees(), targetAngle));
+    
+    return turnPidController.atSetpoint();
+  }
+```
 
 ## About the warning symbol
 If you see a warning icon, that means something is probably wrong. 
