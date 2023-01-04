@@ -137,7 +137,7 @@ To use this Command, we'll first need to save it to a field where the AutoBuilde
 
 Since these anonymous commands don't have a class name, they are automatically aliased with the name of the field you annotated (in this case, the Command is aliased as `intakeCommand`). You can manually set an alias by specifying a value for `alias`.
 
-Note: Implicit aliasing only occurs for anonymous classes. Other classes will not be automatically aliased and must be called with their class name (unless manually aliased).
+*Note:* Implicit aliasing only occurs for anonymous classes. Other classes will not be automatically aliased and must be called with their class name (unless manually aliased).
 
 ```java
   private final Intake m_intake = new Intake();
@@ -150,6 +150,8 @@ Note: Implicit aliasing only occurs for anonymous classes. Other classes will no
 ```
 
 Once you alias a command, you must call it with the alias. The original name will no longer work.
+
+*Important:* Aliases may only contain letters, numbers, and underscores.
 
 
 ### The `@RequireWait` annotation
