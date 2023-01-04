@@ -70,6 +70,8 @@ To add a Script Block press
 
 We want this script block to execute before the path runs so, we'll drag it (click and hold the colored header) and move it above the path. If the block becomes closed, you can click the colored header again to reopen it.
 
+## Not Using WPI Commands
+
 In our code we have an `Intake` subsytem and a `Hopper` subsystem that both need to be turned on in order for the intake to properly work.
 
 Our intake subsystem's name is `Intake` so we'll call `Intake.<method to set intake sol state> <arg>`. In our code this ends up being `Intake.setIntakeSolState OPEN` with `setIntakeSolState` being the method being called and `OPEN` being an enum that is taken as a method parameter.
@@ -109,14 +111,24 @@ Here's the corresponding code in `Intake.java` that's being run:
     }
 ```
 
-We also need to turn on the Intake and Hopper. After doing this our Script Block ends up looking like this.
+We also need to turn on the Intake and Hopper. After doing this, our Script Block ends up looking like this.
 
 ![image](https://user-images.githubusercontent.com/59785640/170171392-95ab4cc8-cb43-4510-afcd-3e507a069171.png)
 
 _Please excuse our naming conventions (or lack thereof)._
 
+## Using WPI Commands
+Let's assume we have a command to run to open and run our intake and that our hopper turns on automatically.
+
+In this case, we just need to call the command to open our intake, which ends up looking like this:
+
+![image](https://user-images.githubusercontent.com/59785640/210513830-2d833073-8f1d-4470-9662-393db1f7d9f5.png)
+
+That's really it! The AutoBuilder will now execute the command and our robot will open and run the intake, and the hopper will automatically turn on.
 
 # Shooting!
+
+## Not Using WPI Commands
 
 In order to shoot balls, we created a blocking method in our robot code that aims our robot and set the hood angle + flywheel speed to shoot balls. It then waits the correct amount of time for all the balls to fire and the continues.
 
@@ -134,10 +146,23 @@ Since our code runs autonomous commands asynchronously, we'll just execute a sin
 
 ***Likewise*** if you have any while/for loops in methods being executed by the auto you need to check if the current thread has been interrupted and throw an interrupted exception if it is! The easiest way to do this is to add a short `Thead.sleep()` to your loops or you can add `if (Thread.interrupted()) throw new InterruptedException();`
 
-To keep you updated here's how our entire autonomous timeline looks so far:
+To keep you updated, here's how our entire autonomous timeline looks so far:
 
 ![image](https://user-images.githubusercontent.com/59785640/170390025-983f170c-345b-4ec9-90d3-417e6ca5484e.png)
 
+
+## Using WPI Commands
+Let's assume that we have a shoot command that starts our shooter's flywheel and turns on our feeder wheel once the flywheel is up to speed. We'll also assume that this Command will run indefinitely unless canceled.
+
+We'll start by closing our intake (which should also stop the intake motor).
+
+To shoot the balls, we'll first have the robot start running the Shoot Command. We'll then wait for a few seconds for the robot to shoot it and then cancel the Command.
+
+![image](https://user-images.githubusercontent.com/59785640/210520923-fcb038b0-f538-41f6-af0d-7c9e12f7ffe3.png)
+
+(Ensure that you don't have the shoot command annotated with `@RequireWait`. Since the command continues indefinitely, the Auto would get stuck at this point. You would use the `@RequireWait` annotation if your shoot command automatically ended by itself once it was done shooting.)
+
+By typing cancel after a Command, we're telling the AutoBuilder to cancel that Command if it is still running.
 
 # Add another path
 
@@ -147,55 +172,59 @@ _Remember:_ On holonomic drivebases, the defined rotation is only the target rot
 
 ![image](https://user-images.githubusercontent.com/59785640/170390057-e14ecb2a-7cc7-4466-9ce9-3d69b4110e20.png)
 
-To connect paths together, drag the beginning of a path to the end of the path before it. Then let go of the path and click and again to connect them together. Once you do this, the paths will remain connected together when you drag that point.
+To connect paths together, drag the beginning of a path to the end of the path before it. Then let go of the path and click again to connect them together. Once you do this, the paths will remain connected together when you drag that point.
 
 ![](https://github.com/FRC3476/AutoBuilder/blob/main/wikiassets/connectingpaths.gif?raw=true)
 
 # Run commands while your robot is driving
 
-You can easily delay a script block to run while your robot is driving by placing a `@time` or `@percent` at the beginning of a script block. (`@t`, `@p` and `@%` work as shorthand versions of the aforementioned tags.)
+You can easily delay a script block to run while your robot is driving by placing a `@time` or `@percent` at the beginning of a script block. (`@t`, `@p`, and `@%` work as shorthand versions of the aforementioned tags.)
 
-The syntax should be pretty self explanatory after seeing a few examples:
+The syntax should be pretty self-explanatory after seeing a few examples:
 
 ![image](https://user-images.githubusercontent.com/59785640/170339048-8ef85e4f-ef12-467d-8643-e84f8136479b.png)
 
 ![image](https://user-images.githubusercontent.com/59785640/170339107-6822fc7f-ca1a-49b5-b238-73583194b03f.png)
 
-Once you add a delay to a path it will execute with the next trajectory that executes. (Note: The time delay is relative to the start of that path.)
+Once you add a delay to a path, it will execute with the subsequent trajectory that executes. (Note: The time delay is relative to the start of that path.)
 
 
 ![image](https://user-images.githubusercontent.com/59785640/170389409-1ffc51e8-d244-4e88-93f5-7375452dac4b.png)
 
-In this example `wow!` will be printed before the path starts running.
+In this example, `wow!` will be printed before the path starts running.
 
-After 0.1s of the path running `testing123` will be printed along with `what about this?`
+After 0.1s of the path running, `testing123` will be printed along with `what about this?`
 
-After the path being 90% completed `path about to end!` will be printed
+After the path is 90% completed, `path about to end!` will be printed.
 
-It's probably easiest to delay script by using the time delay (the percent completion ones also get converted to time delays internally as well.)
+It's probably easiest to delay the script by using the time delay (the percent completion ones also get converted to time delays internally as well.)
 We can hover over a portion of the path to get a popup of the wanted state of the robot at that point. That information also includes the time of the path of that point which you can use as your delay.
 
 ![image](https://user-images.githubusercontent.com/59785640/170340728-f12b6e1c-90e6-4b81-bc68-78c15f7d26e8.png)
  
 ----
 
-In our case we want to turn the intake back on after driving the second path for a bit. 
+In our case, we want to turn the intake back on after driving the second path for a bit. 
 
-To do this we'll add the following script before our second path runs:
+To do this, we'll add the following script before our second path runs:
 
 ![image](https://user-images.githubusercontent.com/59785640/170390235-7972fa0b-5b6e-426f-ad0c-59431611c748.png)
 
+For a command-based robot, we'd instead write:
+
+![image](https://user-images.githubusercontent.com/59785640/210520562-86f0471e-89c7-411e-a241-037021a3dfc7.png)
+
+
+
 # Finishing up the auto and the built-in methods
 
-To grab the 4th and 5th ball we'll make the robot travel in a straight line to the human player station.  We'll also turn the intake back on once we reach closer to the 4th ball
+To grab the 4th and 5th ball, we'll make the robot travel in a straight line to the human player station.  We'll also turn the intake back on once we reach closer to the 4th ball.
 
 ![image](https://user-images.githubusercontent.com/59785640/170391117-9739c154-7477-447c-85d0-7b868bce4fef.png)
 
 ----
 
-At this point we need have the robot wait for a bit before continuing. To do this we can make use of the two built in methods which are `print` and `sleep`.
-
-_In the future we plan to make a way for you to define non-reflection methods similar to the print and sleep methods that are built in._
+At this point, we need to have the robot wait for a bit before continuing. To do this, we can make use of the two built-in methods which are `print` and `sleep`.
 
 To the end of our auto, we'll add:
 
@@ -203,14 +232,14 @@ To the end of our auto, we'll add:
 
 ----
 
-After this we can move the robot closer to the goal and shoot the final 2 balls. We'll also close and turn off the intake in the middle of the path.
+After this, we can move the robot closer to the goal and shoot the final 2 balls. We'll also close and turn off the intake in the middle of the path.
 
 ![image](https://user-images.githubusercontent.com/59785640/170392608-5f50ddaf-ad7e-407f-8bbb-5672162ebb26.png)
 
 
 # Running the auto
 
-By now you've probably noticed the total driving time in the bottom right corner. This can be helpful when you're making adjustments as it allows you to see if the changes you're making are speeding things up. Keep in mind that this doesn't take the execution time of the script blocks into account.
+By now, you've probably noticed the total driving time in the bottom right corner. This can be helpful when making adjustments as it allows you to see if the changes you're making are speeding things up. Keep in mind that this doesn't take the execution time of the script blocks into account.
 
 ![image](https://user-images.githubusercontent.com/59785640/170392427-ba6449d5-cc5b-4c60-90f9-4d0c46ec8dee.png)
 
@@ -220,13 +249,13 @@ By now you've probably noticed the total driving time in the bottom right corner
 
 Simply press the 
 ![image](https://user-images.githubusercontent.com/59785640/170392751-692e93a8-d7c1-49ab-be42-ad141673c313.png)
-button to upload the auto to your robot. If you've properly implemented the robot side, you should see some messages appear at the top of the screen as the robot loads the auto and when it's ready for it to run (usually only a couple seconds maximum).
+button to upload the auto to your robot. If you've properly implemented the robot side, you should see some messages appear at the top of the screen as the robot loads the auto and when it's ready to run (usually only a couple of seconds maximum).
 
-Once the auto finishes loading you can simply enable autonomous inside your driver station and the auto should run!
+Once the auto finishes loading, you can simply enable autonomous inside your driver station, and the auto should run!
 
-If you've set up the path preview it should also appear as the robot drives around (in teleop and autonomous). You can use this path that's overlaid to make adjustments as needed.
+If you've set up the path preview, it should also appear as the robot drives around (in teleop and autonomous). You can use this path that's overlaid to make adjustments as needed.
 
-If you need to clear the path that the robot has drawn press `ctrl` + `backspace`/`delete`:
+If you need to clear the path that the robot has drawn, press `ctrl` + `backspace`/`delete`:
 
 TODO: add a picture of this
 
