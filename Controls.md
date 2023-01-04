@@ -66,10 +66,22 @@ To reorder items in the Auto Timeline simply drag the step, using the colored se
 Sometimes the robot will need to execute other parts of the robot code during auto.
 The script step allows you easily execute these commands from the GUI.
 It has a basic syntax that can be used to execute robot code.
-Each new line is a new command. Each command contains a Class followed by a `.` and then a method and (optional) arguments that are separated by spaces. 
-_Arguments must either be a primitive type, a String, or an Enum._
 Comments can be added by starting a line with a `#`.
-There is no support for semicolons, brackets, or another control loop logic.
+There is no support for semicolons, brackets, or other control loop logic.
+
+### Command Based
+To call a (WPI) Command, simply type the Command's name. You'll know that the command will execute if the text that contains the name of the command turns Dark Teal. The commands will be executed by the Command Scheduler, and the AutoBuilder will not wait for the Command to complete unless you [tell the AutoBuilder to do that](Integrating-this-project-into-your-robot-code#the-requirewait-annotation). 
+
+![image](https://user-images.githubusercontent.com/59785640/210483290-34e05705-9759-4c68-a4cc-8048ffe761a2.png)
+
+If your Command's class is anonymous, the class will automatically be aliased with the Field's name that contained the instance that the AutoBuilder Grabbed. [See more on this here.](https://github.com/FRC3476/AutoBuilder/wiki/Integrating-this-project-into-your-robot-code#example-2)
+
+![image](https://user-images.githubusercontent.com/59785640/210484609-7e0bd405-3b4b-4f51-a78a-e6b894194fe5.png)
+ 
+
+### Executing any method
+Each new line is a new method call. Each method call contains a Class followed by a `.` and then a method and (optional) arguments that are separated by spaces. 
+_Arguments must either be a primitive type, a String, or an Enum._
 An example of a script is shown below.
 ```
 sleep 500
@@ -87,11 +99,11 @@ This system uses reflection, so it requires all methods that want to be called t
 ***Likewise*** if you have any while/for loops in methods being executed by the auto you need to check if the current thread has been interrupted and throw an interrupted exception if it is! The easiest way to do this is to add a short `Thead.sleep()` to your loops or you can add `if (Thread.interrupted()) throw new InterruptedException();`
 
 ## About the warning symbol
-If you see a warning icon that means something is probably wrong. 
+If you see a warning icon, that means something is probably wrong. 
 
-On a trajectory it means that the current path does not start at the end of the last path.
+On a trajectory, it means that the current path does not start at the end of the last path.
 
-On a script it means that it failed to parse and will not execute properly on the robot code. 
+On a script, it means that it failed to parse and will not execute properly on the robot code. 
 
 ![](https://media.discordapp.net/attachments/583684428438568961/915084858865369128/unknown.png)
 
