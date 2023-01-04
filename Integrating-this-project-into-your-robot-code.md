@@ -135,7 +135,7 @@ To use this Command, we'll first need to save it to a field where the AutoBuilde
   CommandBase intakeCommand = m_intake.intakeCommand();
 ```
 
-Since these anonymous commands don't have a class name, they are automatically aliased with the name of the field you annotated. You can also manually set an alias by specifying a value for `alias`.
+Since these anonymous commands don't have a class name, they are automatically aliased with the name of the field you annotated (in this case the Command is aliased as `intakeCommand`). You can also manually set an alias by specifying a value for `alias`.
 
 ```java
   private final Intake m_intake = new Intake();
