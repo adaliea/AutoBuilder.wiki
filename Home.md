@@ -1,7 +1,5 @@
 # Welcome to the AutoBuilder wiki!
 
-## **The documentation is up to date as of 9/11/22!** 
-
 ## Current Pages
 1. [About](About)
 2. [Building and Downloading this project](Building-and-Downloading-this-project)
